@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgia Blackhawks 7 on 7 League</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Blackhawks theme (Black, Red, White, Gray Accents) */
+        :root {
+            --black: #1a1a1a;
+            --red: #B91C1C;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: white;
+            scroll-behavior: smooth;
+        }
+        .text-red-blackhawks { color: var(--red); }
+        .bg-red-blackhawks { background-color: var(--red); }
+        
+        /* Custom animation for the CTA button */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 0.8; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        .cta-pulse-ring::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid var(--red);
+            border-radius: 9999px;
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        
+        /* Hero section styling with background image */
+        .hero-section {
+            /* Using the original hero image for the background */
+            background-image: url('images/black_hawks_flyer.jpg');
+            background-size: cover;
+            background-position: center top;
+            position: relative;
+            padding-top: 10rem;
+            padding-bottom: 8rem;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.7); /* Dark overlay for text contrast */
+        }
+        /* Overriding the default background for better contrast on images */
+        .bg-gray-900 { background-color: rgba(26, 26, 26, 0.9); }
+
+
+        /* Styling for the Uniform Carousel (mobile first) */
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+            overflow-x: scroll;
+            -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+        }
+        .carousel-item {
+            flex: 0 0 100%; /* Each item takes full width on mobile */
+            scroll-snap-align: center;
+        }
+        /* Tablet/Desktop adjustments */
+        @media (min-width: 768px) {
+            .carousel-item {
+                flex: 0 0 calc(33.3333% - 16px); /* 3 items per row with margin */
+            }
+        }
+        /* Style for disabled button */
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none; /* Prevents clicks entirely */
+        }
+        .btn-enabled {
+            opacity: 1.0;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Hero Section -->
+    <header class="hero-section border-b-4 border-red-blackhawks">
+        <div class="hero-overlay"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Logo & Navigation -->
+            <div class="flex justify-between items-center mb-20">
+                <!-- Branded Logo: Image and Text -->
+                <div class="flex items-center space-x-2">
+                    <!-- Team Logo Image Placeholder - REPLACE src WITH YOUR IMAGE FILE -->
+                    <img id="teamLogo" 
+                         src="images/blackhawks_logo.jpg" 
+                         alt="Blackhawks Team Logo" 
+                         class="w-8 h-8 rounded-full object-cover">
+                    <!-- End Logo Placeholder -->
+                    <div class="text-2xl font-black tracking-wider">
+                        <span class="text-red-blackhawks mr-1">GA</span>
+                        <span class="text-white">BLACKHAWKS</span>
+                    </div>
+                </div>
+                <!-- End Logo -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#schedule" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Schedule</a>
+                    <a href="#coaches" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Coaches</a>
+                    <a href="#uniform" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Uniform</a>
+                    <a href="#pricing" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Pricing</a>
+                    <!-- Updated FORMS link: Removed button styling, made bold and red, added hover underline -->
+                    <a href="#forms" class="text-red-blackhawks font-black transition duration-300 hover:underline">FORMS</a>
+                </nav>
+            </div>
+            
+            <!-- Hero Content -->
+            <div class="text-center">
+                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-4 leading-tight">
+                    <span class="block text-red-blackhawks text-opacity-90 drop-shadow-lg">JOIN THE NEW</span>
+                    <span class="block text-white drop-shadow-lg">7V7 WAVE.</span>
+                </h1>
+                <p class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto drop-shadow-md">
+                    The Georgia Blackhawks 7 on 7 League is recruiting for the **2026** season. Elevate your game.
+                </p>
+
+                <!-- Key Tryout CTA - Updated to use Gray Accent -->
+                <div class="bg-red-blackhawks p-6 rounded-xl shadow-2xl inline-block mb-12 border-2 border-gray-500">
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mb-2">BLACKHAWKS 7V7 TRYOUTS</h2>
+                    <p class="text-xl sm:text-2xl text-gray-300 font-semibold">
+                        <span class="block">SUNDAY, DECEMBER 7TH, 2025</span>
+                    </p>
+                    <p class="text-md text-gray-300 mt-1">Walnut Grove High, Loganville, GA</p>
+                    <p class="text-xs text-gray-400 mt-2">
+                        See #schedule below for detailed age group times.
+                    </p>
+                </div>
+
+                <div class="relative block mx-auto w-fit">
+                    <!-- CTA Button: Gray background, Black text -->
+                    <a href="#forms" class="relative z-10 py-4 px-10 bg-gray-300 text-gray-900 text-xl font-extrabold uppercase rounded-full shadow-2xl transition duration-300 hover:bg-gray-400 hover:scale-105">
+                        Secure Your Spot
+                    </a>
+                    <div class="cta-pulse-ring absolute inset-0 rounded-full z-0"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Us & Mission -->
+    <section id="about" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-4 text-red-blackhawks">THE BLACKHAWKS DIFFERENCE</h2>
+            <p class="text-center text-lg text-gray-300 mb-12 max-w-3xl mx-auto">
+                Founded by EFT LLC, the Blackhawks 7 on 7 program is dedicated to developing not just elite athletes, but disciplined leaders. We focus on high-rep positional training, advanced defensive schemes, and comprehensive character building.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <!-- Updated border accent to red for consistency -->
+                <div class="p-6 bg-gray-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks">
+                    <svg class="w-10 h-10 mx-auto mb-3 text-red-blackhawks" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Elite Coaching</h3>
+                    <p class="text-gray-400">Learn from coaches with collegiate and professional experience, committed to personalized development.</p>
+                </div>
+                <!-- Updated border accent to red for consistency -->
+                <div class="p-6 bg-gray-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks">
+                    <svg class="w-10 h-10 mx-auto mb-3 text-red-blackhawks" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.857 2.124l-4.722 8.169A2 2 0 0115.204 20H13a1 1 0 01-1-1v-4a1 1 0 00-1-1H9.84l-1.921 2.883a1 1 0 00.743 1.613H11"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Top Competition</h3>
+                    <p class="text-gray-400">Participate in tournaments and leagues that draw college recruiters and top regional talent.</p>
+                </div>
+                <!-- Updated border accent to red for consistency -->
+                <div class="p-6 bg-gray-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks">
+                    <svg class="w-10 h-10 mx-auto mb-3 text-red-blackhawks" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.477 3-10S13.657 3 12 3s-3 4.477-3 10S10.343 21 12 21z"></path></svg>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Full Kit Uniforms</h3>
+                    <p class="text-gray-400">Receive a premium uniform bundle to train and compete in style, showcasing the Blackhawks colors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coaches Spotlight (Unchanged) -->
+    <section id="coaches" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Updated header text to red -->
+            <h2 class="text-4xl font-bold text-center mb-12 text-red-blackhawks">MEET THE COACHES</h2>
+            
+            <!-- START CAROUSEL CONTAINER -->
+            <div id="coaches-carousel" class="flex carousel-container space-x-4 md:space-x-8 pb-4">
+                
+                <!-- Coach 1: Head Coach (Reused Content and Image) -->
+                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                    <img src="images/Coach Simmons.jpeg" 
+                         alt="Coach Rick - Head Coach" 
+                         class="w-full h-56 object-cover"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/ffffff?text=COACH+MARCUS+IMG+MISSING';">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-white mb-1">Coach Rick</h3>
+                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-gray-400 text-sm">A Dedicated Georgia High School Mentor-
+
+                            Coach Rick has built a strong reputation over an approximately 18-year career coaching high school athletes in the competitive Georgia landscape. He has served on the coaching staffs of several prominent schools, helping to develop young talent and build successful programs.
+                            
+                            His coaching journey has included stops at:
+                            
+                            • South Gwinnett High School
+                            
+                            • Shiloh High School
+                            
+                            • Mill Creek High School
+                            
+                            • Rockdale County High School</p>
+                    </div>
+                </div>
+
+                <!-- Coach 2: Coach/Black Hawk Staff (Reused Content and Image) -->
+                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                    <img src="images/Reggie 3.jpeg" 
+                         alt="Coach Reggie" 
+                         class="w-full h-56 object-cover object-top"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/ffffff?text=COACH+T+IMG+MISSING';">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-white mb-1">Coach Reggie</h3>
+                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-gray-400 text-sm">With 20 years of experience coaching high school football at Bradwell Institute, Avondale High, Norcross High, and Walnut Grove High, Reggie Cockerm has built a career around leadership and teamwork, on and off the field. A two-time state champion at Norcross, he now serves as an Assistant Principal, dedicated to inspiring excellence in all student-athletes. </p>
+                    </div>
+                </div>
+
+                <!-- Coach 3: Coach/Black Hawk Staff (Reused Content and Image) -->
+                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                    <img src="images/Camen 2.jpeg" 
+                         alt="Coach Camen - Coach" 
+                         class="w-full h-56 object-cover"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/ffffff?text=COACH+D+IMG+MISSING';">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-white mb-1">Coach Camen</h3>
+                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-gray-400 text-sm">Coach Camen, a Valdosta State graduate and 2012 national champion, played collegiate DB before shifting his focus to helping others develop the mindset and skill set to win in life and on the field. Known for his high energy and passion, he’s dedicated to pushing athletes to reach their full potential.”
+
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Coach 4: WR Coach (NEW) -->
+                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                    <img src="images/Hawkins.jpeg" 
+                         alt="Hawkins - Coach" 
+                         class="w-full h-56 object-contain">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-white mb-1">Coach Hawkins</h3>
+                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-gray-400 text-sm">Coach Hawkins brings over 20 years of experience coaching youth football at Parkview, Brookwood, South Gwinett, and Shiloh, guiding multiple teams from 6 & 7U through 8th grade. Many of his former players have advanced to play in the ACC, SEC, MEAC, and other collegiate conferences, and he remains connected with them today. Now coaching at the high school level at Shiloh, he focuses on teaching the fundamentals of the game while using football to instill brotherhood, scholarship, service, and perseverance in his players.
+
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Coach 5: LB Coach (NEW) -->
+                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                    <img src="images/Q.jpeg" 
+                         alt="Coach Q" 
+                         class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-white mb-1">Coach Q</h3>
+                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-gray-400 text-sm">Aquarius Smith 
+
+                            Master trainer with 15+ years of experience as a personal trainer, strength and conditioning coach, and speed and agility specialist.
+                            
+                            He is dedicated to elevating every athlete and client through expert programming, precision coaching, and proven performance results.
+                            
+                            </p>
+                    </div>
+                </div>
+
+                <!-- Coach 6: OL Coach (NEW) -->
+                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                    <img src="images/Ruben.jpeg" 
+                         alt="Coach Ruben" 
+                         class="w-full h-56 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-white mb-1">Coach Ruben</h3>
+                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-gray-400 text-sm">Coach Ruben Newson Youth Football Coach & Mentor
+
+
+
+                            Coach Ruben Newson, originally from Michigan City, Indiana, has built a powerful legacy in youth football across multiple programs and age groups. After spending time in South Beach, Miami, he now calls Lawrenceville, Georgia home, where he continues to shape young athletes both on and off the field.
+                            
+                            </p>
+                    </div>
+                </div>
+                
+                <!-- Coach 7: JV Head Coach (NEW) -->
+                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                    <img src="images/D Rob.jpeg" 
+                         alt="Coach D.Rob" 
+                         class="w-full h-56 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-white mb-1">Coach D.Rob</h3>
+                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-gray-400 text-sm">Coach D.Rob has over 10 years of football coaching and training experience. His focus as a coach is to develop players who will succeed in life through all adversities and compete at an elite level as they advance their athletic careers. Over his coaching career, Coach D.Rob has coached and trained numerous athletes who’ve went on to play high school, college, and even pro sports. Coach D.Rob has a championship pedigree and is a leader amongst men.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- END CAROUSEL CONTAINER -->
+            
+        </div>
+    </section>
+    
+<!-- 7V7 2026 TOURNAMENT SCHEDULE -->
+<section id="tournaments" class="py-20 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-10 text-red-blackhawks">7V7 2026 TOURNAMENT SCHEDULE</h2>
+
+        <!-- Carousel with Tournament Placeholders -->
+        <div id="tournament-carousel" class="flex carousel-container space-x-4 md:space-x-8 pb-4">
+            
+            <!-- Tournament 1: Local Georgia Event -->
+            <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
+                <!-- Coming Soon Banner -->
+                <div class="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                    <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
+                </div>
+                
+                <img src="https://placehold.co/600x400/4B5563/ffffff?text=LOCAL+GA+EVENT+TBD" 
+                     alt="Local Tournament Placeholder" 
+                     class="w-full h-auto object-cover rounded-lg mb-4 opacity-50">
+                
+                <div class="p-2 text-center">
+                    <p class="text-2xl font-bold text-gray-300">The Peach State Showcase</p>
+                    <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: TBD (Early Jan)</p>
+                    <p class="text-md text-gray-400">Location: Metro Atlanta, GA</p>
+                    <p class="text-sm text-gray-500 mt-1">Travel Status: Non-Travel Team Focus</p>
+                </div>
+            </div>
+            
+            <!-- Tournament 2: Travel Event 1 -->
+            <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
+                <!-- Coming Soon Banner -->
+                <div class="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                    <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
+                </div>
+                
+                <img src="https://placehold.co/600x400/1a1a1a/B91C1C?text=TRAVEL+TOURNEY+LOGO+TBD" 
+                     alt="Travel Tournament Placeholder" 
+                     class="w-full h-auto object-cover rounded-lg mb-4 opacity-50">
+                
+                <div class="p-2 text-center">
+                    <p class="text-2xl font-bold text-gray-300">Florida Coast Classic</p>
+                    <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: TBD (Mid Feb)</p>
+                    <p class="text-md text-gray-400">Location: Jacksonville/Orlando, FL</p>
+                    <p class="text-sm text-gray-500 mt-1">Travel Status: Mandatory Travel Team</p>
+                </div>
+            </div>
+            
+            <!-- Tournament 3: Local Regional Event -->
+            <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
+                <!-- Coming Soon Banner -->
+                <div class="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                    <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
+                </div>
+                
+                <img src="https://placehold.co/600x400/B91C1C/ffffff?text=REGIONAL+EVENT+TBD" 
+                     alt="Regional Tournament Placeholder" 
+                     class="w-full h-auto object-cover rounded-lg mb-4 opacity-50">
+                
+                <div class="p-2 text-center">
+                    <p class="text-2xl font-bold text-gray-300">Carolina Border Clash</p>
+                    <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: TBD (Late Feb)</p>
+                    <p class="text-md text-gray-400">Location: Charlotte, NC</p>
+                    <p class="text-sm text-gray-500 mt-1">Travel Status: Travel Team Recommended</p>
+                </div>
+            </div>
+
+            <!-- Tournament 4: Major Championship Event -->
+            <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
+                <!-- Coming Soon Banner -->
+                <div class="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                    <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
+                </div>
+                
+                <img src="https://placehold.co/600x400/1e293b/B91C1C?text=CHAMPIONSHIP+TBD" 
+                     alt="Championship Tournament Placeholder" 
+                     class="w-full h-auto object-cover rounded-lg mb-4 opacity-50">
+                
+                <div class="p-2 text-center">
+                    <p class="text-2xl font-bold text-gray-300">National 7V7 Championship</p>
+                    <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: TBD (Late March)</p>
+                    <p class="text-md text-gray-400">Location: Dallas, TX / Las Vegas, NV</p>
+                    <p class="text-sm text-gray-500 mt-1">Travel Status: Mandatory Travel Team</p>
+                </div>
+            </div>
+        </div>
+            
+    </div>
+</section>
+
+
+    <!-- Pricing and Payment Section -->
+    <section id="pricing" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Updated header text to red -->
+            <h2 class="text-4xl font-bold mb-4 text-red-blackhawks">2026 PLAYER PACKAGE FEES</h2>
+            <p class="text-xl text-gray-300 mb-12">
+                Fees cover uniforms, warm-ups, tournament entry, practice field costs, and coaching stipends. Payment is due upon team commitment.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Travel Team Pricing -->
+                <div class="p-8 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
+                    <h3 class="text-3xl font-bold mb-2 text-white">NATIONAL TEAM</h3>
+                    <!-- Pricing amount text changed to gray -->
+                    <p class="text-5xl font-extrabold text-gray-300 mb-4">$650</p>
+                    <p class="text-gray-400 mb-6 text-sm">
+                        Includes 5 tournaments (2 travel outside of GA) + invites, full player bundle, and extended coaching sessions.
+                    </p>
+                    <!-- NOTE: Replace '#' with the actual Travel Team payment link -->
+                    <a href="https://buy.stripe.com/14A5kEeoCa5ygccdiY87K00" target="_blank" class="block w-full py-3 px-6 bg-red-blackhawks text-white font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300 uppercase tracking-widest">
+                        Pay National Fee
+                    </a>
+                </div>
+
+                <!-- Non-Travel Team Pricing -->
+                <div class="p-8 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
+                    <h3 class="text-3xl font-bold mb-2 text-white">LOCAL TEAM</h3>
+                    <!-- Pricing amount text changed to gray -->
+                    <p class="text-5xl font-extrabold text-gray-300 mb-4">$525</p>
+                    <p class="text-gray-400 mb-6 text-sm">
+                        Includes 5 local/regional tournaments + invites, full player bundle, and standard practice schedule.
+                    </p>
+                    <!-- NOTE: Replace '#' with the actual Non-Travel Team payment link -->
+                    <a href="https://buy.stripe.com/00w28s5S6elObVWceU87K01" target="_blank" class="block w-full py-3 px-6 bg-red-blackhawks text-white font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300 uppercase tracking-widest">
+                        Pay Local Fee
+                    </a>
+                </div>
+            </div>
+                    <!-- Actual Uniform Image Section -->
+                    <div class="mt-20">
+                        <h3 class="text-3xl font-bold text-red-blackhawks mb-6">PLAYER KIT</h3>
+                        <div class="max-w-xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-4 border border-gray-700">
+                            <!-- Image of the real uniform (1000008914.jpg) -->
+                            <img src="images/blackhawks_gear.jpg" 
+                                 alt="Georgia Blackhawks Game Uniform" 
+                                 class="w-full h-auto object-cover rounded-lg shadow-xl" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/ffffff?text=Image+Not+Found'">
+                            
+                            <p class="text-center text-sm text-gray-400 mt-4">
+                                This image is a closer representation of the actual material, fit, and color scheme of the 2026 season uniform.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- End Actual Uniform Image Section -->
+        </div>
+    </section>
+
+    <!-- Important Forms Section -->
+    <section id="forms" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Updated header text to red -->
+            <h2 class="text-4xl font-bold mb-10 text-red-blackhawks">MANDATORY FORMS</h2>
+            <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+                **Step 1** is for all players (tryouts). **Step 2** is only for selected players who have completed tryouts and confirmed their roster spot.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Waiver CTA -->
+                <div class="p-8 bg-gray-900 rounded-xl shadow-2xl border-b-4 border-red-blackhawks flex flex-col justify-between">
+                    <h3 class="text-2xl font-bold mb-4 text-white">STEP 1: Liability Waiver (All Players)</h3>
+                    <p class="text-gray-400 mb-6">Read and sign the mandatory sports liability waiver. This must be completed before any tryout or practice participation.</p>
+                    <!-- NOTE: Replace '#' with the URL of your Google Form Waiver -->
+                    <a href="https://forms.gle/1SJFrREygvg9FiG47" target="_blank" id="waiverBtn" class="block w-full py-3 px-6 bg-red-blackhawks text-white font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300 uppercase tracking-widest">
+                        Sign E-Waiver
+                    </a>
+                </div>
+
+                <!-- Registration CTA - Updated to use Gray background -->
+                <div class="p-8 bg-gray-900 rounded-xl shadow-2xl border-b-4 border-red-blackhawks flex flex-col justify-between">
+                    <h3 class="text-2xl font-bold mb-4 text-white">STEP 2: Player Registration (Selected Players Only)</h3>
+                    <p class="text-gray-400 mb-6" id="registrationInstruction">
+                        Registration is currently closed until team selection is complete.
+                    </p>
+                    <!-- NOTE: Replace '#' with the URL of your Google Form Registration -->
+                    <a href="https://forms.gle/rsqaQwdM4MBBCG9W6" target="_blank" id="registrationBtn" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled">
+                        Go To Registration
+                    </a>
+                </div>
+            </div>
+
+            <div id="schedule" class="mt-20">
+                <!-- TRYOUT SCHEDULE BLOCK -->
+                <div id="tryoutSchedule">
+                    <h3 class="text-3xl font-bold text-red-blackhawks mb-4">TRYOUT SCHEDULE & INFO</h3>
+                    <p class="text-xl text-gray-300 mb-2">
+                        **Date:** Sunday, December 7th, 2025 | **Location:** 4863 Guthrie Cemetary RD, Loganville, GA
+                    </p>
+                    <!-- Schedule box updated to gray accent text -->
+                    <div class="max-w-md mx-auto p-4 bg-gray-900 rounded-lg text-left">
+                        <p class="text-lg text-gray-300 font-semibold">Tryout Times:</p>
+                        <ul class="text-gray-300 list-disc list-inside mt-2 space-y-1">
+                            <li>**11U & 12U:** 11:30 AM</li>
+                            <li>**13U & 14U:** 1:30 PM</li>
+                            <li>**15U & 18U:** 3:30 PM</li>
+                        </ul>
+                    </div>
+                    <p class="text-lg text-gray-400 max-w-xl mx-auto mt-6">
+                        Contact Coach Rick at **678-571-8201** for more information.
+                    </p>
+                </div>
+                
+                <!-- PRACTICE SCHEDULE BLOCK (Hidden by default) -->
+                <div id="practiceSchedule" class="hidden">
+                    <h3 class="text-3xl font-bold text-red-blackhawks mb-4">2026 PRACTICE SCHEDULE</h3>
+                    <p class="text-xl text-gray-300 mb-2">
+                        **Regular Season:** Jan 4th - Mar 29th, 2026 | **Location:** 4863 Guthrie Cemetary RD, Loganville, GA
+                    </p>
+                    <!-- Schedule box updated to gray accent text -->
+                    <div class="max-w-md mx-auto p-4 bg-gray-900 rounded-lg text-left">
+                        <p class="text-lg text-gray-300 font-semibold">Weekly Practice Times (Travel & Non-Travel):</p>
+                        <ul class="text-gray-300 list-disc list-inside mt-2 space-y-1">
+                            <li>**Tuesdays:** 6:30 PM - 8:30 PM (Skills & Positional Drills)</li>
+                            <li>**Thursdays:** 6:30 PM - 8:30 PM (Team Concepts & Scrimmage)</li>
+                        </ul>
+                    </div>
+                    <p class="text-lg text-gray-400 max-w-xl mx-auto mt-6">
+                        All practices are mandatory for rostered players. Tournaments will be scheduled on Saturdays.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 Georgia Blackhawks. Hosted by EFT LLC.</p>
+            <p class="mt-1">All rights reserved. Dedicated to athletic and character development.</p>
+        </div>
+    </footer>
+
+    <script>
+        // === CONFIGURATION START ===
+        // Set this to 'true' (after tryouts and team selection) to enable the registration button.
+        const IS_REGISTRATION_OPEN = false; 
+        // Set this to 'true' after tryouts are over to display the practice schedule.
+        const IS_SEASON_STARTED = false;
+        // === CONFIGURATION END ===
+        
+        const registrationBtn = document.getElementById('registrationBtn');
+        const registrationInstruction = document.getElementById('registrationInstruction');
+        const tryoutSchedule = document.getElementById('tryoutSchedule');
+        const practiceSchedule = document.getElementById('practiceSchedule');
+
+        /**
+         * Sets up the initial state of the Registration button based on config.
+         */
+        function initializeRegistrationButton() {
+            if (IS_REGISTRATION_OPEN) {
+                registrationBtn.classList.remove('btn-disabled');
+                // Updated hover color to gray-400
+                registrationBtn.classList.add('btn-enabled', 'shadow-lg', 'hover:bg-gray-400');
+                registrationInstruction.textContent = 'Registration is now open! Please review the fees above before proceeding.';
+                // Set button to dark background for enabled state
+                registrationBtn.classList.remove('bg-gray-300', 'text-gray-900');
+                registrationBtn.classList.add('bg-red-blackhawks', 'text-white', 'hover:bg-red-700');
+            } else {
+                registrationBtn.classList.add('btn-disabled');
+                registrationBtn.classList.remove('btn-enabled', 'shadow-lg', 'hover:bg-gray-400', 'bg-red-blackhawks', 'text-white', 'hover:bg-red-700');
+                // Set button to light background for disabled state
+                registrationBtn.classList.add('bg-gray-300', 'text-gray-900');
+                registrationInstruction.textContent = 'Registration is currently closed until team selection is complete.';
+            }
+        }
+        
+        /**
+         * Toggles between Tryout and Practice Schedule based on config.
+         */
+        function initializeSchedule() {
+            if (IS_SEASON_STARTED) {
+                // Show Practice Schedule, Hide Tryout Schedule
+                practiceSchedule.classList.remove('hidden');
+                tryoutSchedule.classList.add('hidden');
+            } else {
+                // Show Tryout Schedule, Hide Practice Schedule
+                tryoutSchedule.classList.remove('hidden');
+                practiceSchedule.classList.add('hidden');
+            }
+        }
+
+        // Initialization on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeRegistrationButton();
+            initializeSchedule();
+            console.log('Blackhawks Landing Page Loaded. IS_REGISTRATION_OPEN:', IS_REGISTRATION_OPEN, 'IS_SEASON_STARTED:', IS_SEASON_STARTED);
+        });
+
+    </script>
+</body>
+</html>
