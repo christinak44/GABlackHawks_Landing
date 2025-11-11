@@ -87,6 +87,22 @@
             cursor: pointer;
             pointer-events: auto;
         }
+               /* --- CSS FOR FAN GEAR RIBBON --- */
+               .fan-gear-ribbon {
+            background-color: #ef4444; /* Red-500 */
+            color: white;
+            padding: 4px 32px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            transform: rotate(45deg);
+            transform-origin: bottom right;
+            position: absolute;
+            top: 60px;
+            right: -20px;
+            z-index: 10;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -114,7 +130,7 @@
                 <nav class="hidden md:flex space-x-8">
                     <a href="#schedule" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Schedule</a>
                     <a href="#coaches" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Coaches</a>
-                    <a href="#uniform" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Uniform</a>
+                    <a href="#tournaments" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Tournaments</a>
                     <a href="#pricing" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Pricing</a>
                     <!-- Updated FORMS link: Removed button styling, made bold and red, added hover underline -->
                     <a href="#forms" class="text-red-blackhawks font-black transition duration-300 hover:underline">FORMS</a>
@@ -308,6 +324,18 @@
                         <p class="text-gray-400 text-sm">Coach D.Rob has over 10 years of football coaching and training experience. His focus as a coach is to develop players who will succeed in life through all adversities and compete at an elite level as they advance their athletic careers. Over his coaching career, Coach D.Rob has coached and trained numerous athletes who’ve went on to play high school, college, and even pro sports. Coach D.Rob has a championship pedigree and is a leader amongst men.</p>
                     </div>
                 </div>
+
+                <!-- Coach 8: JV Head Coach (NEW) -->
+                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                    <img src="images/Book.jpeg" 
+                         alt="Coach Booker" 
+                         class="w-full h-56 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-white mb-1">Coach Booker</h3>
+                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-gray-400 text-sm">Coach Booker is a certified personal trainer, bootcamp instructor, and online trainer. Certified state of Georgia Youth Athletic Coach. GA Blackhawks 7v7 Strength / Conditioning Coach.  Michigan State University Alumni Battle Sports Academy 7v7 Director.</p>
+                    </div>
+                </div>
             </div>
             <!-- END CAROUSEL CONTAINER -->
             
@@ -325,13 +353,13 @@
             <!-- Tournament 1: Local Georgia Event -->
             <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
                 <!-- Coming Soon Banner -->
-                <div class="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
                     <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
                 </div>
                 
                 <img src="https://placehold.co/600x400/4B5563/ffffff?text=LOCAL+GA+EVENT+TBD" 
                      alt="Local Tournament Placeholder" 
-                     class="w-full h-auto object-cover rounded-lg mb-4 opacity-50">
+                     class="tournament-image w-full h-auto object-cover rounded-lg mb-4 opacity-50">
                 
                 <div class="p-2 text-center">
                     <p class="text-2xl font-bold text-gray-300">The Peach State Showcase</p>
@@ -344,13 +372,13 @@
             <!-- Tournament 2: Travel Event 1 -->
             <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
                 <!-- Coming Soon Banner -->
-                <div class="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
                     <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
                 </div>
                 
                 <img src="https://placehold.co/600x400/1a1a1a/B91C1C?text=TRAVEL+TOURNEY+LOGO+TBD" 
                      alt="Travel Tournament Placeholder" 
-                     class="w-full h-auto object-cover rounded-lg mb-4 opacity-50">
+                     class="tournament-image w-full h-auto object-cover rounded-lg mb-4 opacity-50">
                 
                 <div class="p-2 text-center">
                     <p class="text-2xl font-bold text-gray-300">Florida Coast Classic</p>
@@ -363,13 +391,13 @@
             <!-- Tournament 3: Local Regional Event -->
             <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
                 <!-- Coming Soon Banner -->
-                <div class="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
                     <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
                 </div>
                 
                 <img src="https://placehold.co/600x400/B91C1C/ffffff?text=REGIONAL+EVENT+TBD" 
                      alt="Regional Tournament Placeholder" 
-                     class="w-full h-auto object-cover rounded-lg mb-4 opacity-50">
+                     class="tournament-image w-full h-auto object-cover rounded-lg mb-4 opacity-50">
                 
                 <div class="p-2 text-center">
                     <p class="text-2xl font-bold text-gray-300">Carolina Border Clash</p>
@@ -382,13 +410,13 @@
             <!-- Tournament 4: Major Championship Event -->
             <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
                 <!-- Coming Soon Banner -->
-                <div class="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
                     <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
                 </div>
                 
                 <img src="https://placehold.co/600x400/1e293b/B91C1C?text=CHAMPIONSHIP+TBD" 
                      alt="Championship Tournament Placeholder" 
-                     class="w-full h-auto object-cover rounded-lg mb-4 opacity-50">
+                     class="tournament-image w-full h-auto object-cover rounded-lg mb-4 opacity-50">
                 
                 <div class="p-2 text-center">
                     <p class="text-2xl font-bold text-gray-300">National 7V7 Championship</p>
@@ -409,7 +437,7 @@
             <!-- Updated header text to red -->
             <h2 class="text-4xl font-bold mb-4 text-red-blackhawks">2026 PLAYER PACKAGE FEES</h2>
             <p class="text-xl text-gray-300 mb-12">
-                Fees cover uniforms, warm-ups, tournament entry, practice field costs, and coaching stipends. Payment is due upon team commitment.
+                Fees cover uniforms, warm-ups, tournament entry, and practice field costs. Payment is due upon team commitment.
             </p>
 
             <div class="grid md:grid-cols-2 gap-8">
@@ -441,22 +469,52 @@
                     </a>
                 </div>
             </div>
-                    <!-- Actual Uniform Image Section -->
-                    <div class="mt-20">
-                        <h3 class="text-3xl font-bold text-red-blackhawks mb-6">PLAYER KIT</h3>
-                        <div class="max-w-xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-4 border border-gray-700">
-                            <!-- Image of the real uniform (1000008914.jpg) -->
-                            <img src="images/blackhawks_gear.jpg" 
-                                 alt="Georgia Blackhawks Game Uniform" 
-                                 class="w-full h-auto object-cover rounded-lg shadow-xl" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/ffffff?text=Image+Not+Found'">
-                            
-                            <p class="text-center text-sm text-gray-400 mt-4">
-                                This image is a closer representation of the actual material, fit, and color scheme of the 2026 season uniform.
-                            </p>
-                        </div>
+                    <!-- START: Player Bundle & Fan Gear Section -->
+            <!-- This container is no longer a grid, so items will stack vertically -->
+            <div class="mt-20">
+                
+                <!-- Player Bundle (Was Player Kit) -->
+                <div>
+                    <h3 class="text-3xl font-bold text-red-blackhawks mb-6">PLAYER BUNDLE</h3>
+                    <div class="max-w-xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-4 border border-gray-700 h-full">
+                        <!-- Image of the real uniform (1000008914.jpg) -->
+                        <img src="images/blackhawks_gear.jpg" 
+                             alt="Georgia Blackhawks Game Uniform" 
+                             class="w-full h-auto object-cover rounded-lg shadow-xl" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/ffffff?text=Image+Not+Found'">
+                        
+                        <p class="text-center text-sm text-gray-400 mt-4">
+                            This image is a closer representation of the actual material, fit, and color scheme of the 2026 season uniform.
+                        </p>
                     </div>
-                    <!-- End Actual Uniform Image Section -->
+                </div>
+                <!-- End Player Bundle Section -->
+
+                <!-- NEW: Fan Gear Section -->
+                <div class="mt-16"> <!-- Added margin-top for spacing -->
+                    <!-- Title Removed -->
+                    <div class="max-w-xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-4 border border-gray-700 h-full relative">
+                        <!-- Fan Gear Ribbon -->
+                        <div class="fan-gear-ribbon">
+                            Fan Gear
+                        </div>
+                        
+                        <!-- Image of Fan Gear -->
+                        <img src="images/fan gear.jpeg" 
+                             alt="Georgia Blackhawks Fan Gear" 
+                             class="w-full h-auto object-cover rounded-lg shadow-xl" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/ffffff?text=Image+Not+Found'">
+                        
+                        <p class="text-center text-lg font-bold text-white mt-4">
+                            ask us about our fan gear!
+                        </p>
+                    </div>
+                </div>
+                <!-- END: Fan Gear Section -->
+
+            </div>
+            <!-- END: Vertical Stack Wrapper -->
+
         </div>
     </section>
 
@@ -509,8 +567,12 @@
                             <li>**15U & 18U:** 3:30 PM</li>
                         </ul>
                     </div>
-                    <p class="text-lg text-gray-400 max-w-xl mx-auto mt-6">
+                    <!-- <p class="text-lg text-gray-400 max-w-xl mx-auto mt-6">
                         Contact Coach Rick at **678-571-8201** for more information.
+                    </p> -->
+                    <p class="text-lg text-gray-400 max-w-xl mx-auto mt-6">
+                        Contact Coach Rick or the team directly at (678) 571-8201 or email us at 
+                        <a href="mailto:gablackhawks404@gmail.com" class="text-indigo-400 hover:text-indigo-300 transition duration-150">gablackhawks404@gmail.com</a>
                     </p>
                 </div>
                 
@@ -593,10 +655,40 @@
             }
         }
 
+/**
+         * Controls visibility of 'COMING SOON!' banners and image opacity 
+         * in the tournament section based on IS_SEASON_STARTED.
+         */
+         function initializeTournaments() {
+            const banners = document.querySelectorAll('.tournament-banner');
+            const images = document.querySelectorAll('.tournament-image');
+
+            if (IS_SEASON_STARTED) {
+                // Season is started: Hide banner and restore full image opacity
+                banners.forEach(banner => {
+                    banner.classList.add('hidden'); // Hide the banner
+                });
+                images.forEach(image => {
+                    image.classList.remove('opacity-50'); // Remove the dimming effect
+                });
+                console.log('Tournament schedule visible (Season Started).');
+            } else {
+                // Season not started: Ensure banner is visible and images are dimmed
+                banners.forEach(banner => {
+                    banner.classList.remove('hidden'); 
+                });
+                images.forEach(image => {
+                    image.classList.add('opacity-50');
+                });
+                console.log('Tournament schedule hidden/dimmed (Coming Soon).');
+            }
+        }
+
         // Initialization on page load
         document.addEventListener('DOMContentLoaded', () => {
             initializeRegistrationButton();
             initializeSchedule();
+            initializeTournaments();
             console.log('Blackhawks Landing Page Loaded. IS_REGISTRATION_OPEN:', IS_REGISTRATION_OPEN, 'IS_SEASON_STARTED:', IS_SEASON_STARTED);
         });
 
