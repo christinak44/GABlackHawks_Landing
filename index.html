@@ -140,6 +140,26 @@
             right: -20px;
             z-index: 10;
         }
+        /* --- CSS FOR NATIONAL TOURNAMENT RIBBON --- */
+        .national-ribbon {
+            background-color: var(--red); /* Red-Blackhawks */
+            color: white;
+            padding: 8px 40px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            transform: rotate(-45deg);
+            transform-origin: center;
+            position: absolute;
+            top: 18px;
+            left: -30px;
+            z-index: 10;
+            white-space: nowrap;
+            overflow: visible;
+            width: auto;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -419,84 +439,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-4xl font-bold text-center mb-10 text-red-blackhawks">7V7 2026 TOURNAMENT SCHEDULE</h2>
 
-        <!-- Carousel with Tournament Placeholders -->
+        <!-- Carousel with Tournament Cards (Dynamically Generated) -->
         <div id="tournament-carousel" class="flex carousel-container space-x-4 md:space-x-8 pb-4">
-            
-            <!-- Tournament 1: Local Georgia Event -->
-            <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
-                <!-- Coming Soon Banner -->
-                <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
-                    <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
-                </div>
-                
-                <img src="https://placehold.co/600x400/4B5563/ffffff?text=LOCAL+GA+EVENT+TBD" 
-                     alt="Local Tournament Placeholder" 
-                     class="tournament-image w-full h-auto object-cover rounded-lg mb-4 opacity-50">
-                
-                <div class="p-2 text-center">
-                    <p class="text-2xl font-bold text-gray-300">The Peach State Showcase</p>
-                    <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: TBD (Early Jan)</p>
-                    <p class="text-md text-gray-400">Location: Metro Atlanta, GA</p>
-                    <p class="text-sm text-gray-500 mt-1">Travel Status: Non-Travel Team Focus</p>
-                </div>
-            </div>
-            
-            <!-- Tournament 2: Travel Event 1 -->
-            <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
-                <!-- Coming Soon Banner -->
-                <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
-                    <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
-                </div>
-                
-                <img src="https://placehold.co/600x400/1a1a1a/B91C1C?text=TRAVEL+TOURNEY+LOGO+TBD" 
-                     alt="Travel Tournament Placeholder" 
-                     class="tournament-image w-full h-auto object-cover rounded-lg mb-4 opacity-50">
-                
-                <div class="p-2 text-center">
-                    <p class="text-2xl font-bold text-gray-300">Florida Coast Classic</p>
-                    <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: TBD (Mid Feb)</p>
-                    <p class="text-md text-gray-400">Location: Jacksonville/Orlando, FL</p>
-                    <p class="text-sm text-gray-500 mt-1">Travel Status: Mandatory Travel Team</p>
-                </div>
-            </div>
-            
-            <!-- Tournament 3: Local Regional Event -->
-            <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
-                <!-- Coming Soon Banner -->
-                <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
-                    <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
-                </div>
-                
-                <img src="https://placehold.co/600x400/B91C1C/ffffff?text=REGIONAL+EVENT+TBD" 
-                     alt="Regional Tournament Placeholder" 
-                     class="tournament-image w-full h-auto object-cover rounded-lg mb-4 opacity-50">
-                
-                <div class="p-2 text-center">
-                    <p class="text-2xl font-bold text-gray-300">Carolina Border Clash</p>
-                    <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: TBD (Late Feb)</p>
-                    <p class="text-md text-gray-400">Location: Charlotte, NC</p>
-                    <p class="text-sm text-gray-500 mt-1">Travel Status: Travel Team Recommended</p>
-                </div>
-            </div>
-
-            <!-- Tournament 4: Major Championship Event -->
-            <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-hidden">
-                <!-- Coming Soon Banner -->
-                <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
-                    <span class="text-4xl font-black text-red-blackhawks animate-pulse transform -rotate-12 border-4 border-red-blackhawks p-3 rounded-lg shadow-xl">COMING SOON!</span>
-                </div>
-                
-                <img src="https://placehold.co/600x400/1e293b/B91C1C?text=CHAMPIONSHIP+TBD" 
-                     alt="Championship Tournament Placeholder" 
-                     class="tournament-image w-full h-auto object-cover rounded-lg mb-4 opacity-50">
-                
-                <div class="p-2 text-center">
-                    <p class="text-2xl font-bold text-gray-300">National 7V7 Championship</p>
-                    <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: TBD (Late March)</p>
-                    <p class="text-md text-gray-400">Location: Dallas, TX / Las Vegas, NV</p>
-                    <p class="text-sm text-gray-500 mt-1">Travel Status: Mandatory Travel Team</p>
-                </div>
-            </div>
+            <!-- Tournament cards will be generated here by JavaScript -->
         </div>
             
     </div>
@@ -682,8 +627,211 @@
         // === CONFIGURATION START ===
         // Set this to 'true' (after tryouts and team selection) to enable the registration button.
         const IS_REGISTRATION_OPEN = false; 
-        // Set this to 'true' after tryouts are over to display the practice schedule.
-        const IS_SEASON_STARTED = false;
+        
+        // Tournament schedule object - organized by National and Local
+        // Date format: 'YYYY-MM-DD' for start date, endDate for end date
+        // Logo URLs can be updated with actual tournament logos when available
+        const tournaments = {
+            national: [
+                {
+                    name: 'NLG',
+                    startDate: '2026-02-14',
+                    endDate: '2026-02-15',
+                    location: 'Myrtle Beach',
+                    type: 'National',
+                    logo: 'images/nlg_logo.png'
+                },
+                {
+                    name: 'Prep Redzone',
+                    startDate: '2026-02-21',
+                    endDate: '2026-02-22',
+                    location: 'Gainesville, GA',
+                    type: 'National',
+                    logo: 'images/prep_redzone_logo.png'
+                },
+                {
+                    name: 'Shock Doctor',
+                    startDate: '2026-02-28',
+                    endDate: '2026-03-01',
+                    location: 'Atlanta, GA',
+                    type: 'National',
+                    logo: 'images/shock_doctor_logo.png'
+                },
+                {
+                    name: 'Pylon',
+                    startDate: '2026-03-07',
+                    endDate: '2026-03-08',
+                    location: 'Atlanta, GA',
+                    type: 'National',
+                    logo: 'images/pylon_logo.jpeg'
+                },
+                {
+                    name: 'BEA Bama Blitz',
+                    startDate: '2026-03-21',
+                    endDate: '2026-03-22',
+                    location: 'Albertville, AL',
+                    type: 'National',
+                    logo: 'images/bea_logo.png'
+                }
+            ],
+            local: [
+                {
+                    name: 'Redzone',
+                    startDate: '2026-02-07',
+                    endDate: '2026-02-08',
+                    location: 'Atlanta, GA',
+                    type: 'Local',
+                    logo: 'images/redzone_logo.jpeg'
+                },
+                {
+                    name: 'Prep Redzone',
+                    startDate: '2026-02-21',
+                    endDate: '2026-02-22',
+                    location: 'Gainesville, GA',
+                    type: 'Local',
+                    logo: 'images/prep_redzone_logo.png'
+                },
+                {
+                    name: 'BEA Showdown',
+                    startDate: '2026-02-14',
+                    endDate: '2026-02-15',
+                    location: 'Atlanta, GA',
+                    type: 'Local',
+                    logo: 'images/bea_logo.png'
+                },
+                {
+                    name: 'Shock Doctor',
+                    startDate: '2026-02-28',
+                    endDate: '2026-03-01',
+                    location: 'Atlanta, GA',
+                    type: 'Local',
+                    logo: 'images/shock_doctor_logo.png'
+                },
+                {
+                    name: 'Tigershyy',
+                    startDate: '2026-03-21',
+                    endDate: '2026-03-22',
+                    location: 'Gwinnett, GA',
+                    type: 'Local',
+                    logo: 'https://placehold.co/600x400/1a1a1a/B91C1C?text=TIGERSHYY'
+                }
+            ],
+            // Dummy/placeholder tournaments that will show "COMING SOON" after April 30, 2026
+            dummy: [
+                {
+                    name: 'The Peach State Showcase',
+                    startDate: null, // TBD
+                    endDate: null,
+                    location: 'Metro Atlanta, GA',
+                    type: 'Local',
+                    logo: 'https://placehold.co/600x400/4B5563/ffffff?text=LOCAL+GA+EVENT+TBD',
+                    isDummy: true
+                },
+                {
+                    name: 'Florida Coast Classic',
+                    startDate: null, // TBD
+                    endDate: null,
+                    location: 'Jacksonville/Orlando, FL',
+                    type: 'National',
+                    logo: 'https://placehold.co/600x400/1a1a1a/B91C1C?text=TRAVEL+TOURNEY+LOGO+TBD',
+                    isDummy: true
+                },
+                {
+                    name: 'Carolina Border Clash',
+                    startDate: null, // TBD
+                    endDate: null,
+                    location: 'Charlotte, NC',
+                    type: 'Local',
+                    logo: 'https://placehold.co/600x400/B91C1C/ffffff?text=REGIONAL+EVENT+TBD',
+                    isDummy: true
+                },
+                {
+                    name: 'National 7V7 Championship',
+                    startDate: null, // TBD
+                    endDate: null,
+                    location: 'Dallas, TX / Las Vegas, NV',
+                    type: 'National',
+                    logo: 'https://placehold.co/600x400/1e293b/B91C1C?text=CHAMPIONSHIP+TBD',
+                    isDummy: true
+                }
+            ]
+        };
+        
+        /**
+         * Gets all tournaments as a flat array
+         * Includes dummy tournaments after April 30, 2026
+         */
+        function getAllTournaments() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const dummyThreshold = new Date('2026-04-30');
+            dummyThreshold.setHours(0, 0, 0, 0);
+            
+            // After April 30, 2026: Show only dummy tournaments (hide real tournaments)
+            // Before April 30, 2026: Show only real tournaments (hide dummy tournaments)
+            if (today >= dummyThreshold && tournaments.dummy) {
+                // Season is over - show dummy/placeholder tournaments for next season
+                return [...tournaments.dummy];
+            } else {
+                // Season is active - show real tournaments
+                return [...tournaments.national, ...tournaments.local];
+            }
+        }
+        
+        /**
+         * Checks if a tournament date has passed
+         * @param {string} endDate - Tournament end date in 'YYYY-MM-DD' format
+         * @returns {boolean} - True if tournament has passed
+         */
+        function isTournamentPast(endDate) {
+            if (!endDate) return false;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            // Parse date as local time to avoid timezone issues
+            const dateParts = endDate.split('-');
+            const tournamentEnd = new Date(parseInt(dateParts[0]), parseInt(dateParts[1]) - 1, parseInt(dateParts[2]));
+            tournamentEnd.setHours(0, 0, 0, 0);
+            return tournamentEnd < today;
+        }
+        
+        /**
+         * Checks if a tournament is upcoming (hasn't started yet)
+         * @param {string} startDate - Tournament start date in 'YYYY-MM-DD' format
+         * @returns {boolean} - True if tournament hasn't started
+         */
+        function isTournamentUpcoming(startDate) {
+            if (!startDate) return false;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const tournamentStart = new Date(startDate);
+            tournamentStart.setHours(0, 0, 0, 0);
+            return tournamentStart > today;
+        }
+        
+        /**
+         * Checks if tournaments are available based on:
+         * 1. Object has tournaments (national or local arrays are not empty)
+         * 2. At least one tournament has a date that hasn't passed yet
+         */
+        function checkTournamentsAvailable() {
+            const allTournaments = getAllTournaments();
+            
+            if (!allTournaments || allTournaments.length === 0) {
+                return false;
+            }
+            
+            // Check if any tournament hasn't passed yet (end date is in the future)
+            return allTournaments.some(tournament => {
+                if (!tournament.endDate) {
+                    // No end date means TBD, count as available
+                    return true;
+                }
+                return !isTournamentPast(tournament.endDate);
+            });
+        }
+        
+        // Dynamically determine if tournaments are available
+        const tournaments_available = checkTournamentsAvailable();
         // === CONFIGURATION END ===
         
         const registrationBtn = document.getElementById('registrationBtn');
@@ -716,7 +864,7 @@
          * Toggles between Tryout and Practice Schedule based on config.
          */
         function initializeSchedule() {
-            if (IS_SEASON_STARTED) {
+            if (tournaments_available) {
                 // Show Practice Schedule, Hide Tryout Schedule
                 practiceSchedule.classList.remove('hidden');
                 tryoutSchedule.classList.add('hidden');
@@ -727,33 +875,206 @@
             }
         }
 
-/**
-         * Controls visibility of 'COMING SOON!' banners and image opacity 
-         * in the tournament section based on IS_SEASON_STARTED.
+        /**
+         * Gets the status of a tournament: 'completed', 'upcoming', or 'active'
+         * @param {string} startDate - Tournament start date
+         * @param {string} endDate - Tournament end date
+         * @returns {string} - Tournament status
          */
-         function initializeTournaments() {
-            const banners = document.querySelectorAll('.tournament-banner');
-            const images = document.querySelectorAll('.tournament-image');
-
-            if (IS_SEASON_STARTED) {
-                // Season is started: Hide banner and restore full image opacity
-                banners.forEach(banner => {
-                    banner.classList.add('hidden'); // Hide the banner
-                });
-                images.forEach(image => {
-                    image.classList.remove('opacity-50'); // Remove the dimming effect
-                });
-                console.log('Tournament schedule visible (Season Started).');
+        function getTournamentStatus(startDate, endDate) {
+            if (!startDate || !endDate) return 'upcoming'; // TBD tournaments
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            // Parse dates as local time to avoid timezone issues
+            const startParts = startDate.split('-');
+            const endParts = endDate.split('-');
+            const start = new Date(parseInt(startParts[0]), parseInt(startParts[1]) - 1, parseInt(startParts[2]));
+            start.setHours(0, 0, 0, 0);
+            const end = new Date(parseInt(endParts[0]), parseInt(endParts[1]) - 1, parseInt(endParts[2]));
+            end.setHours(23, 59, 59, 999); // End of day
+            
+            if (end < today) {
+                return 'completed';
+            } else if (start > today) {
+                return 'upcoming';
             } else {
-                // Season not started: Ensure banner is visible and images are dimmed
-                banners.forEach(banner => {
-                    banner.classList.remove('hidden'); 
-                });
-                images.forEach(image => {
-                    image.classList.add('opacity-50');
-                });
-                console.log('Tournament schedule hidden/dimmed (Coming Soon).');
+                return 'active'; // Currently happening
             }
+        }
+        
+        /**
+         * Formats a date string for display (e.g., "Feb 14-15, 2026")
+         * @param {string} startDate - Start date in 'YYYY-MM-DD' format
+         * @param {string} endDate - End date in 'YYYY-MM-DD' format
+         * @returns {string} - Formatted date string
+         */
+        function formatTournamentDate(startDate, endDate) {
+            if (!startDate || !endDate) return 'TBD';
+            
+            // Parse dates as local time to avoid timezone issues
+            const startParts = startDate.split('-');
+            const endParts = endDate.split('-');
+            const start = new Date(parseInt(startParts[0]), parseInt(startParts[1]) - 1, parseInt(startParts[2]));
+            const end = new Date(parseInt(endParts[0]), parseInt(endParts[1]) - 1, parseInt(endParts[2]));
+            
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            
+            if (start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear()) {
+                // Same month and year
+                return `${months[start.getMonth()]} ${start.getDate()}${start.getDate() !== end.getDate() ? `-${end.getDate()}` : ''}, ${start.getFullYear()}`;
+            } else {
+                // Different months
+                return `${months[start.getMonth()]} ${start.getDate()} - ${months[end.getMonth()]} ${end.getDate()}, ${start.getFullYear()}`;
+            }
+        }
+        
+        /**
+         * Renders tournament cards dynamically from the tournaments data
+         */
+        function renderTournaments() {
+            const container = document.getElementById('tournament-carousel');
+            if (!container) return;
+            
+            container.innerHTML = ''; // Clear existing cards
+            
+            const allTournaments = getAllTournaments();
+            
+            allTournaments.forEach((tournament, index) => {
+                const status = getTournamentStatus(tournament.startDate, tournament.endDate);
+                const formattedDate = formatTournamentDate(tournament.startDate, tournament.endDate);
+                const isDummy = tournament.isDummy === true;
+                const isNational = tournament.type === 'National';
+                
+                // Determine banner text and styling
+                let bannerText = '';
+                let bannerClass = '';
+                let showBanner = false;
+                let showDarkOverlay = false;
+                
+                // Dark overlay and banner only for: 1) Completed tournaments, 2) Dummy data (after April 30, 2026)
+                if (status === 'completed') {
+                    // Show "COMPLETED" for past tournaments - darken entire card
+                    bannerText = 'COMPLETED';
+                    bannerClass = 'text-gray-400';
+                    showBanner = true;
+                    showDarkOverlay = true;
+                } else if (isDummy) {
+                    // Show "COMING SOON" for dummy/placeholder tournaments (only shown after April 30, 2026) - darken entire card
+                    bannerText = 'COMING SOON!';
+                    bannerClass = 'text-red-blackhawks animate-pulse';
+                    showBanner = true;
+                    showDarkOverlay = true;
+                } else {
+                    // Upcoming/active real tournaments - NO banner, NO darkening, full brightness
+                    bannerText = '';
+                    bannerClass = '';
+                    showBanner = false;
+                    showDarkOverlay = false;
+                }
+                
+                // Create tournament card HTML
+                const cardHTML = `
+                    <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-visible" data-tournament-index="${index}">
+                        ${isNational ? `
+                        <div class="national-ribbon">
+                            National
+                        </div>
+                        ` : ''}
+                        ${showDarkOverlay ? `
+                        <div class="absolute inset-0 bg-black bg-opacity-50 rounded-xl z-10"></div>
+                        ` : ''}
+                        ${showBanner ? `
+                        <div class="tournament-banner absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-70 rounded-xl">
+                            <span class="text-4xl font-black ${bannerClass} transform -rotate-12 border-4 ${status === 'completed' ? 'border-gray-400' : 'border-red-blackhawks'} p-3 rounded-lg shadow-xl">${bannerText}</span>
+                        </div>
+                        ` : ''}
+                        <div class="w-full h-48 bg-gray-700 rounded-lg mb-4 flex items-center justify-center relative z-15">
+                            <img src="${tournament.logo || 'https://placehold.co/600x400/1a1a1a/B91C1C?text=' + encodeURIComponent(tournament.name)}" 
+                                 alt="${tournament.name} Tournament Logo" 
+                                 class="tournament-image max-w-full max-h-full object-contain rounded-lg">
+                        </div>
+                        <div class="p-2 text-center relative z-15">
+                            <p class="text-2xl font-bold text-white">${tournament.name}</p>
+                            <p class="text-xl font-semibold text-red-blackhawks mt-2">Date: ${formattedDate}</p>
+                            <p class="text-md text-gray-300">Location: ${tournament.location}</p>
+                            <p class="text-sm text-gray-400 mt-1">Type: ${tournament.type} Tournament</p>
+                        </div>
+                    </div>
+                `;
+                
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+        
+        /**
+         * Controls visibility and text of tournament banners based on individual tournament status.
+         * Updates banners for dynamically generated cards.
+         */
+        function initializeTournaments() {
+            const allTournaments = getAllTournaments();
+            const tournamentCards = document.querySelectorAll('.carousel-item');
+            
+            tournamentCards.forEach((card) => {
+                const tournamentIndex = card.getAttribute('data-tournament-index');
+                if (tournamentIndex === null) return;
+                
+                const tournament = allTournaments[parseInt(tournamentIndex)];
+                if (!tournament) return;
+                
+                const banner = card.querySelector('.tournament-banner');
+                const bannerText = banner ? banner.querySelector('span') : null;
+                let darkOverlay = card.querySelector('.absolute.inset-0.bg-black');
+                const isDummy = tournament.isDummy === true;
+                const status = getTournamentStatus(tournament.startDate, tournament.endDate);
+                
+                if (status === 'completed') {
+                    // Show "COMPLETED" banner for past tournaments - add dark overlay
+                    if (!darkOverlay) {
+                        darkOverlay = document.createElement('div');
+                        darkOverlay.className = 'absolute inset-0 bg-black bg-opacity-50 rounded-xl z-10';
+                        card.insertBefore(darkOverlay, card.firstChild.nextSibling);
+                    }
+                    darkOverlay.classList.remove('hidden');
+                    if (banner) banner.classList.remove('hidden');
+                    if (bannerText) {
+                        bannerText.textContent = 'COMPLETED';
+                        bannerText.classList.remove('text-red-blackhawks', 'animate-pulse');
+                        bannerText.classList.add('text-gray-400');
+                        const borderSpan = bannerText.parentElement;
+                        if (borderSpan) {
+                            borderSpan.classList.remove('border-red-blackhawks');
+                            borderSpan.classList.add('border-gray-400');
+                        }
+                    }
+                } else if (isDummy) {
+                    // Show "COMING SOON" for dummy tournaments - add dark overlay
+                    if (!darkOverlay) {
+                        darkOverlay = document.createElement('div');
+                        darkOverlay.className = 'absolute inset-0 bg-black bg-opacity-50 rounded-xl z-10';
+                        card.insertBefore(darkOverlay, card.firstChild.nextSibling);
+                    }
+                    darkOverlay.classList.remove('hidden');
+                    if (banner) banner.classList.remove('hidden');
+                    if (bannerText) {
+                        bannerText.textContent = 'COMING SOON!';
+                        bannerText.classList.remove('text-gray-400');
+                        bannerText.classList.add('text-red-blackhawks', 'animate-pulse');
+                        const borderSpan = bannerText.parentElement;
+                        if (borderSpan) {
+                            borderSpan.classList.remove('border-gray-400');
+                            borderSpan.classList.add('border-red-blackhawks');
+                        }
+                    }
+                } else {
+                    // Upcoming/active real tournaments - hide banner and overlay, show full card
+                    if (darkOverlay) darkOverlay.classList.add('hidden');
+                    if (banner) banner.classList.add('hidden');
+                }
+            });
+            
+            console.log('Tournament schedule initialized. Available:', tournaments_available);
         }
 
         /**
@@ -898,10 +1219,11 @@
         document.addEventListener('DOMContentLoaded', () => {
             initializeRegistrationButton();
             initializeSchedule();
-            initializeTournaments();
+            renderTournaments(); // Generate tournament cards first
+            initializeTournaments(); // Then set up banners and status
             startCarouselAutoScroll('tournament-carousel'); 
             startCarouselAutoScroll('coaches-carousel', 120); // Slower: 120 seconds per cycle (2 minutes)
-            console.log('Blackhawks Landing Page Loaded. IS_REGISTRATION_OPEN:', IS_REGISTRATION_OPEN, 'IS_SEASON_STARTED:', IS_SEASON_STARTED);
+            console.log('Blackhawks Landing Page Loaded. IS_REGISTRATION_OPEN:', IS_REGISTRATION_OPEN, 'tournaments_available:', tournaments_available);
         });
 
     </script>
