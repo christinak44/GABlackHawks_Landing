@@ -201,7 +201,7 @@
                     <span class="block text-white drop-shadow-lg">7V7 WAVE.</span>
                 </h1>
                 <p class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto drop-shadow-md">
-                    The Georgia Blackhawks 7v7 Program is recruiting for the **2026** season. Elevate your game.
+                    The Georgia Blackhawks 7v7 Program is recruiting for the <strong>2027</strong> season. Elevate your game.
                 </p>
 
                 <!-- 5v5 CTA -->
@@ -430,10 +430,10 @@
         </div>
     </section>
     
-<!-- 7V7 2026 TOURNAMENT SCHEDULE -->
+<!-- 7V7 2027 TOURNAMENT SCHEDULE -->
 <section id="tournaments" class="py-20 bg-gray-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center mb-10 text-red-blackhawks">7V7 2026 TOURNAMENT SCHEDULE</h2>
+        <h2 class="text-4xl font-bold text-center mb-10 text-red-blackhawks">7V7 2027 TOURNAMENT SCHEDULE</h2>
 
         <!-- Carousel with Tournament Cards (Dynamically Generated) -->
         <div id="tournament-carousel" class="flex carousel-container space-x-4 md:space-x-8 pb-4">
@@ -448,72 +448,95 @@
     <section id="pricing" class="py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <!-- Updated header text to red -->
-            <h2 class="text-4xl font-bold mb-4 text-red-blackhawks">2026 PLAYER PACKAGE FEES</h2>
+            <h2 class="text-4xl font-bold mb-4 text-red-blackhawks">2027 PLAYER PACKAGE FEES</h2>
             <p class="text-xl text-gray-300 mb-12">
                 Fees cover uniforms, warm-ups, tournament entry, and practice field costs. Payment is due upon team commitment.
             </p>
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Travel Team Pricing -->
+            <!-- 2027: all payment links disabled until Stripe links for the new season are ready.
+                 To enable a button: set href to the Stripe link, add target="_blank" rel="noopener noreferrer",
+                 swap bg-gray-300 text-gray-900 -> bg-red-blackhawks text-white hover:bg-red-700,
+                 and remove btn-disabled / aria-disabled / tabindex. -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- NATIONAL TEAM Pricing -->
                 <div class="p-6 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
                     <h3 class="text-2xl font-bold mb-2 text-white">NATIONAL TEAM</h3>
-                    <!-- Pricing amount text changed to gray -->
                     <p class="text-4xl font-extrabold text-gray-300 mb-4">$675</p>
                     <p class="text-gray-400 mb-6 text-sm">
                         Includes 5 tournaments (2 travel outside of GA) + invites, full player bundle, and extended coaching sessions.
                     </p>
                     <div class="w-full space-y-3">
-                        <!-- Payment 1 (National) -->
-                        <a href="https://buy.stripe.com/9B6aEY4O21z24tu4Ms87K08" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300 uppercase tracking-widest btn-disabled">
+                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
                             Payment 1 National Fee
                         </a>
-                        <!-- Payment 2 (National) - disabled until ready -->
-                        <!-- To re-enable: set href to https://buy.stripe.com/5kQcN6a8m1z29NO1Ag87K07 and swap classes to red + remove btn-disabled -->
-                        <a href="https://buy.stripe.com/14A8wQ80e4Le2lmfr687K0c" class="block w-full py-3 px-6 bg-red-blackhawks text-white font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest" aria-disabled="true">
+                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
                             Payment 2 National Fee
                         </a>
                     </div>
                 </div>
 
-                <!-- Non-Travel Team Pricing -->
+                <!-- LOCAL TEAM Pricing -->
                 <div class="p-6 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
                     <h3 class="text-2xl font-bold mb-2 text-white">LOCAL TEAM</h3>
-                    <!-- Pricing amount text changed to gray -->
                     <p class="text-4xl font-extrabold text-gray-300 mb-4">$575</p>
                     <p class="text-gray-400 mb-6 text-sm">
                         Includes 5 local/regional tournaments + invites, full player bundle, and standard practice schedule.
                     </p>
                     <div class="w-full space-y-3">
-                        <!-- Payment 1 (Local) -->
-                        <a href="https://buy.stripe.com/bJeaEY3JY1z21hi92I87K09" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300 uppercase tracking-widest btn-disabled">
+                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
                             Payment 1 Local Fee
                         </a>
-                        <!-- Payment 2 (Local) - disabled until ready -->
-                        <!-- To re-enable: set href to https://buy.stripe.com/6oU5kE94idhKe445Qw87K04 and swap classes to red + remove btn-disabled -->
-                        <a href="https://buy.stripe.com/bJe9AU5S64LeaRS6UA87K0d" class="block w-full py-3 px-6 bg-red-blackhawks text-white font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest" aria-disabled="true">
+                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
                             Payment 2 Local Fee
                         </a>
                     </div>
                 </div>
 
-                <!-- 12u Team Pricing -->
+                <!-- 12U Team Pricing (Local + National tiers) -->
                 <div class="p-6 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
                     <h3 class="text-2xl font-bold mb-2 text-white">12U TEAM</h3>
-                    <!-- Pricing amount text changed to gray -->
-                    <p class="text-4xl font-extrabold text-gray-300 mb-4">$400</p>
                     <p class="text-gray-400 mb-6 text-sm">
-                        Includes 5 local/regional tournaments + invites, full player bundle, and standard practice schedule.
+                        Local and national options. Includes tournament entry + invites, full player bundle, and standard practice schedule.
                     </p>
-                    <div class="w-full space-y-3">
-                        <!-- Payment 1 (Local) -->
-                        <a href="https://buy.stripe.com/6oUeVe5S67Xqf886UA87K0a" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-6 bg-red-blackhawks text-white font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300 uppercase tracking-widest">
-                            Payment 1 12u Fee
-                        </a>
-                        <!-- Payment 2 (Local) - disabled until ready -->
-                        <!-- To re-enable: set href to https://buy.stripe.com/7sY3cw1BQ1z27FG1Ag87K0b and swap classes to red + remove btn-disabled -->
-                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true">
-                            Payment 2 12u Fee
-                        </a>
+                    <div class="w-full space-y-5">
+                        <div>
+                            <p class="text-lg font-semibold text-white">Local <span class="text-2xl font-extrabold text-gray-300 ml-1">$550</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-lg font-semibold text-white">National <span class="text-2xl font-extrabold text-gray-300 ml-1">$600</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10U Team Pricing (Local + National tiers) -->
+                <div class="p-6 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
+                    <h3 class="text-2xl font-bold mb-2 text-white">10U TEAM</h3>
+                    <p class="text-gray-400 mb-6 text-sm">
+                        Local and national options. Includes tournament entry + invites, full player bundle, and standard practice schedule.
+                    </p>
+                    <div class="w-full space-y-5">
+                        <div>
+                            <p class="text-lg font-semibold text-white">Local <span class="text-2xl font-extrabold text-gray-300 ml-1">$550</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-lg font-semibold text-white">National <span class="text-2xl font-extrabold text-gray-300 ml-1">$600</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -525,14 +548,14 @@
                 <div>
                     <h3 class="text-3xl font-bold text-red-blackhawks mb-6">PLAYER BUNDLE</h3>
                     <div class="max-w-xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-4 border border-gray-700 h-full">
-                        <!-- Image of the real uniform (1000008914.jpg) -->
-                        <img src="images/blackhawks_gear2.jpg" 
+                        <!-- 2027 player bundle -->
+                        <img src="images/2027_gear.jpg" 
                              alt="Georgia Blackhawks Game Uniform" 
                              class="w-full h-auto object-cover rounded-lg shadow-xl" 
                              onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/ffffff?text=Image+Not+Found'">
                         
                         <p class="text-center text-sm text-gray-400 mt-4">
-                            This image is a closer representation of the actual material, fit, and color scheme of the 2026 season uniform.
+                            This image is a closer representation of the actual material, fit, and color scheme of the 2027 season uniform.
                         </p>
                     </div>
                 </div>
@@ -548,7 +571,7 @@
                         </div>
                         
                         <!-- Image of Fan Gear -->
-                        <img src="images/fan gear.jpeg" 
+                        <img src="images/fan_gear_2027.jpg" 
                              alt="Georgia Blackhawks Fan Gear" 
                              class="w-full h-auto object-cover rounded-lg shadow-xl" 
                              onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/ffffff?text=Image+Not+Found'">
@@ -572,7 +595,7 @@
             <!-- Updated header text to red -->
             <h2 class="text-4xl font-bold mb-10 text-red-blackhawks">MANDATORY FORMS</h2>
             <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
-                **Step 1** is for all players (tryouts). **Step 2** is only for selected players who have completed tryouts and confirmed their roster spot.
+                <strong>Step 1</strong> is for all players (tryouts). <strong>Step 2</strong> is only for selected players who have completed tryouts and confirmed their roster spot.
             </p>
 
             <div class="grid md:grid-cols-2 gap-8">
@@ -604,15 +627,15 @@
                 <div id="tryoutSchedule">
                     <h3 class="text-3xl font-bold text-red-blackhawks mb-4">TRYOUT SCHEDULE & INFO</h3>
                     <p class="text-xl text-gray-300 mb-2">
-                        **Date:** Sunday, December 7th, 2025 | **Location:** 4863 Guthrie Cemetery Rd, Loganville, GA
+                        <strong>Date:</strong> Sunday, December 6th, 2026 | <strong>Location:</strong> Loganville High School, 100 Trident Trail, Loganville, GA
                     </p>
                     <!-- Schedule box updated to gray accent text -->
                     <div class="max-w-md mx-auto p-4 bg-gray-900 rounded-lg text-left">
                         <p class="text-lg text-gray-300 font-semibold">Tryout Times:</p>
                         <ul class="text-gray-300 list-disc list-inside mt-2 space-y-1">
-                            <li>**11U & 12U:** 11:30 AM</li>
-                            <li>**13U & 14U:** 1:30 PM</li>
-                            <li>**15U & 18U:** 3:30 PM</li>
+                            <li><strong>10U:</strong> 10:00 AM</li>
+                            <li><strong>12U &amp; 14U:</strong> 11:15 AM</li>
+                            <li><strong>15U &amp; 18U:</strong> 3:30 PM</li>
                         </ul>
                     </div>
                     <!-- <p class="text-lg text-gray-400 max-w-xl mx-auto mt-6">
@@ -626,9 +649,9 @@
                 
                 <!-- PRACTICE SCHEDULE BLOCK (Hidden by default) -->
                 <div id="practiceSchedule" class="hidden">
-                    <h3 class="text-3xl font-bold text-red-blackhawks mb-4">2026 PRACTICE SCHEDULE</h3>
+                    <h3 class="text-3xl font-bold text-red-blackhawks mb-4">2027 PRACTICE SCHEDULE</h3>
                     <p class="text-xl text-gray-300 mb-2">
-                        **Regular Season:** Jan 4th - Mar 29th, 2026 | **Location:** 4863 Guthrie Cemetary RD, Loganville, GA
+                        <strong>Regular Season:</strong> Dates TBA | <strong>Location:</strong> 4863 Guthrie Cemetery Rd, Loganville, GA
                     </p>
                     <!-- Schedule box updated to gray accent text -->
                     <div class="max-w-md mx-auto p-4 bg-gray-900 rounded-lg text-left">
@@ -651,105 +674,40 @@
     <!-- Footer -->
     <footer class="bg-gray-900 py-6 border-t border-gray-700">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
-            <p>&copy; 2025 Georgia Blackhawks. Hosted by EFT LLC.</p>
+            <p>&copy; <span id="copyrightYear">2026</span> Georgia Blackhawks. Hosted by EFT LLC.</p>
             <p class="mt-1">All rights reserved. Dedicated to athletic and character development.</p>
         </div>
     </footer>
 
     <script>
         // === CONFIGURATION START ===
+        // Season this page is recruiting for (display/reference only).
+        const SEASON_YEAR = 2027;
+
+        // Tryout date ('YYYY-MM-DD'). The tryout schedule shows through this day;
+        // the practice schedule shows starting the day after.
+        const TRYOUT_DATE = '2026-12-06';
+
+        // Real tournaments keep showing (with COMPLETED banners) for this many days after the
+        // last one ends. After that, the "COMING SOON" placeholders show until next season's data is added.
+        const POST_SEASON_GRACE_DAYS = 30;
+
         // Set this to 'true' (after tryouts and team selection) to enable the registration button.
-        const IS_REGISTRATION_OPEN = true; 
-        
+        const IS_REGISTRATION_OPEN = false;
+
         // Tournament schedule object - organized by National and Local
-        // Date format: 'YYYY-MM-DD' for start date, endDate for end date
-        // Logo URLs can be updated with actual tournament logos when available
+        // Date format: 'YYYY-MM-DD' for startDate and endDate
+        // Example entry:
+        //   { name: 'NLG', startDate: '2027-02-13', endDate: '2027-02-14', location: 'Myrtle Beach',
+        //     type: 'National', logo: 'images/nlg_logo.png' },
         const tournaments = {
             national: [
-                {
-                    name: 'NLG',
-                    startDate: '2026-02-14',
-                    endDate: '2026-02-15',
-                    location: 'Myrtle Beach',
-                    type: 'National',
-                    logo: 'images/nlg_logo.png'
-                },
-                {
-                    name: 'Prep Redzone',
-                    startDate: '2026-02-21',
-                    endDate: '2026-02-22',
-                    location: 'Gainesville, GA',
-                    type: 'National',
-                    logo: 'images/prep_redzone_logo.png'
-                },
-                {
-                    name: 'FSG',
-                    startDate: '2026-03-14',
-                    endDate: '2026-03-15',
-                    location: 'Stone Mountain, GA',
-                    type: 'National',
-                    logo: 'images/FSG_logo.jpeg'
-                },
-                {
-                    name: 'BEA Bama Blitz',
-                    startDate: '2026-03-21',
-                    endDate: '2026-03-22',
-                    location: 'Albertville, AL',
-                    type: 'National',
-                    logo: 'images/bea_logo.png'
-                },
-                {
-                    name: 'BEA Battle of the Beast National Championship',
-                    startDate: '2026-03-28',
-                    endDate: '2026-03-29',
-                    location: 'Atlanta, GA',
-                    type: 'National',
-                    logo: 'images/bea_2_logo.png'
-                },
+                // 2027 national tournaments go here
             ],
             local: [
-            {
-                    name: 'BEA Showdown',
-                    startDate: '2026-02-14',
-                    endDate: '2026-02-15',
-                    location: 'Atlanta, GA',
-                    type: 'Local',
-                    logo: 'images/bea_logo.png'
-                },
-                {
-                    name: 'Prep Redzone',
-                    startDate: '2026-02-21',
-                    endDate: '2026-02-22',
-                    location: 'Gainesville, GA',
-                    type: 'Local',
-                    logo: 'images/prep_redzone_logo.png'
-                },
-                {
-                    name: 'Shock Doctor',
-                    startDate: '2026-02-28',
-                    endDate: '2026-03-01',
-                    location: 'Atlanta, GA',
-                    type: 'Local',
-                    logo: 'images/shock_doctor_logo.png'
-                },
-                {
-                    name: 'Tigershyy',
-                    startDate: '2026-03-21',
-                    endDate: '2026-03-22',
-                    location: 'Gwinnett, GA',
-                    type: 'Local',
-                    logo: 'https://placehold.co/600x400/1a1a1a/B91C1C?text=TIGERSHYY'
-                },
-                {
-                    name: 'BEA Battle of the Beast National Championship',
-                    startDate: '2026-03-28',
-                    endDate: '2026-03-29',
-                    location: 'Atlanta, GA',
-                    type: 'Local',
-                    logo: 'images/bea_2_logo.png'
-                },
+                // 2027 local tournaments go here
             ],
-            // Dummy/placeholder tournaments that will show "COMING SOON" after April 30, 2026
+            // Placeholder tournaments shown as "COMING SOON" when there is no current-season data
             dummy: [
                 {
                     name: 'The Peach State Showcase',
@@ -791,80 +749,42 @@
         };
         
         /**
-         * Gets all tournaments as a flat array
-         * Includes dummy tournaments after April 30, 2026
+         * Parses 'YYYY-MM-DD' as a local date (new Date('YYYY-MM-DD') parses as UTC).
+         */
+        function parseLocalDate(dateStr) {
+            const [year, month, day] = dateStr.split('-').map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        function startOfToday() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            return today;
+        }
+
+        /**
+         * Returns the real tournaments if the season is upcoming, in progress, or within the
+         * post-season grace window. Otherwise returns the "COMING SOON" placeholders.
          */
         function getAllTournaments() {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const dummyThreshold = new Date('2026-04-30');
-            dummyThreshold.setHours(0, 0, 0, 0);
-            
-            // After April 30, 2026: Show only dummy tournaments (hide real tournaments)
-            // Before April 30, 2026: Show only real tournaments (hide dummy tournaments)
-            if (today >= dummyThreshold && tournaments.dummy) {
-                // Season is over - show dummy/placeholder tournaments for next season
+            const real = [...tournaments.national, ...tournaments.local];
+            const endDates = real.filter(t => t.endDate).map(t => parseLocalDate(t.endDate));
+
+            if (endDates.length === 0) {
                 return [...tournaments.dummy];
-            } else {
-                // Season is active - show real tournaments
-                return [...tournaments.national, ...tournaments.local];
             }
+
+            const cutoff = new Date(Math.max(...endDates));
+            cutoff.setDate(cutoff.getDate() + POST_SEASON_GRACE_DAYS);
+            return startOfToday() <= cutoff ? real : [...tournaments.dummy];
         }
-        
+
         /**
-         * Checks if a tournament date has passed
-         * @param {string} endDate - Tournament end date in 'YYYY-MM-DD' format
-         * @returns {boolean} - True if tournament has passed
+         * True once tryouts are over (the day after TRYOUT_DATE).
          */
-        function isTournamentPast(endDate) {
-            if (!endDate) return false;
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            // Parse date as local time to avoid timezone issues
-            const dateParts = endDate.split('-');
-            const tournamentEnd = new Date(parseInt(dateParts[0]), parseInt(dateParts[1]) - 1, parseInt(dateParts[2]));
-            tournamentEnd.setHours(0, 0, 0, 0);
-            return tournamentEnd < today;
+        function isPastTryouts() {
+            return startOfToday() > parseLocalDate(TRYOUT_DATE);
         }
-        
-        /**
-         * Checks if a tournament is upcoming (hasn't started yet)
-         * @param {string} startDate - Tournament start date in 'YYYY-MM-DD' format
-         * @returns {boolean} - True if tournament hasn't started
-         */
-        function isTournamentUpcoming(startDate) {
-            if (!startDate) return false;
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const tournamentStart = new Date(startDate);
-            tournamentStart.setHours(0, 0, 0, 0);
-            return tournamentStart > today;
-        }
-        
-        /**
-         * Checks if tournaments are available based on:
-         * 1. Object has tournaments (national or local arrays are not empty)
-         * 2. At least one tournament has a date that hasn't passed yet
-         */
-        function checkTournamentsAvailable() {
-            const allTournaments = getAllTournaments();
-            
-            if (!allTournaments || allTournaments.length === 0) {
-                return false;
-            }
-            
-            // Check if any tournament hasn't passed yet (end date is in the future)
-            return allTournaments.some(tournament => {
-                if (!tournament.endDate) {
-                    // No end date means TBD, count as available
-                    return true;
-                }
-                return !isTournamentPast(tournament.endDate);
-            });
-        }
-        
-        // Dynamically determine if tournaments are available
-        const tournaments_available = checkTournamentsAvailable();
         // === CONFIGURATION END ===
         
         const registrationBtn = document.getElementById('registrationBtn');
@@ -894,10 +814,10 @@
         }
         
         /**
-         * Toggles between Tryout and Practice Schedule based on config.
+         * Shows the tryout schedule through TRYOUT_DATE, then the practice schedule.
          */
         function initializeSchedule() {
-            if (tournaments_available) {
+            if (isPastTryouts()) {
                 // Show Practice Schedule, Hide Tryout Schedule
                 practiceSchedule.classList.remove('hidden');
                 tryoutSchedule.classList.add('hidden');
@@ -938,7 +858,7 @@
         }
         
         /**
-         * Formats a date string for display (e.g., "Feb 14-15, 2026")
+         * Formats a date string for display (e.g., "Feb 14-15, 2027")
          * @param {string} startDate - Start date in 'YYYY-MM-DD' format
          * @param {string} endDate - End date in 'YYYY-MM-DD' format
          * @returns {string} - Formatted date string
@@ -958,7 +878,11 @@
                 // Same month and year
                 return `${months[start.getMonth()]} ${start.getDate()}${start.getDate() !== end.getDate() ? `-${end.getDate()}` : ''}, ${start.getFullYear()}`;
             } else {
-                // Different months
+                if (start.getFullYear() !== end.getFullYear()) {
+                    // Spans a year boundary (e.g., Dec 31, 2026 - Jan 1, 2027)
+                    return `${months[start.getMonth()]} ${start.getDate()}, ${start.getFullYear()} - ${months[end.getMonth()]} ${end.getDate()}, ${end.getFullYear()}`;
+                }
+                // Different months, same year
                 return `${months[start.getMonth()]} ${start.getDate()} - ${months[end.getMonth()]} ${end.getDate()}, ${start.getFullYear()}`;
             }
         }
@@ -986,7 +910,7 @@
                 let showBanner = false;
                 let showDarkOverlay = false;
                 
-                // Dark overlay and banner only for: 1) Completed tournaments, 2) Dummy data (after April 30, 2026)
+                // Dark overlay and banner only for: 1) Completed tournaments, 2) Placeholder data (no current-season tournaments)
                 if (status === 'completed') {
                     // Show "COMPLETED" for past tournaments - darken entire card
                     bannerText = 'COMPLETED';
@@ -994,7 +918,7 @@
                     showBanner = true;
                     showDarkOverlay = true;
                 } else if (isDummy) {
-                    // Show "COMING SOON" for dummy/placeholder tournaments (only shown after April 30, 2026) - darken entire card
+                    // Show "COMING SOON" for dummy/placeholder tournaments (only shown when there is no current-season data) - darken entire card
                     bannerText = 'COMING SOON!';
                     bannerClass = 'text-red-blackhawks animate-pulse';
                     showBanner = true;
@@ -1107,7 +1031,7 @@
                 }
             });
             
-            console.log('Tournament schedule initialized. Available:', tournaments_available);
+            console.log('Tournament schedule initialized.');
         }
 
         /**
@@ -1250,13 +1174,14 @@
 
         // Initialization on page load
         document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('copyrightYear').textContent = new Date().getFullYear();
             initializeRegistrationButton();
             initializeSchedule();
             renderTournaments(); // Generate tournament cards first
             initializeTournaments(); // Then set up banners and status
             startCarouselAutoScroll('tournament-carousel'); 
             startCarouselAutoScroll('coaches-carousel', 120); // Slower: 120 seconds per cycle (2 minutes)
-            console.log('Blackhawks Landing Page Loaded. IS_REGISTRATION_OPEN:', IS_REGISTRATION_OPEN, 'tournaments_available:', tournaments_available);
+            console.log('Blackhawks Landing Page Loaded. SEASON_YEAR:', SEASON_YEAR, 'IS_REGISTRATION_OPEN:', IS_REGISTRATION_OPEN, 'isPastTryouts:', isPastTryouts());
         });
 
     </script>
