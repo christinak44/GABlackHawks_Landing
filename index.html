@@ -7,18 +7,78 @@
     <link rel="shortcut icon" type="image/jpeg" href="images/blackhawks_logo.jpg">
     <title>Georgia Blackhawks 7v7 Program</title>
     <!-- Load Tailwind CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Brand palette registered with Tailwind so border-/hover:/opacity variants work
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: {
+                            950: '#0A0A0B', // page background
+                            900: '#141416', // cards
+                            800: '#1D1D20', // raised surfaces
+                            700: '#2C2C31', // borders, disabled buttons
+                            600: '#3F3F46',
+                        },
+                        'red-blackhawks': '#D21F2D',
+                        accent: '#5BC0EB', // 2027 jersey powder blue
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
     <style>
-        /* Custom styles for the Blackhawks theme (Black, Red, White, Gray Accents) */
+        /* Blackhawks 2027 theme: charcoal, red */
         :root {
-            --black: #1a1a1a;
-            --red: #B91C1C;
+            --ink: #0A0A0B;
+            --red: #D21F2D;
+            --accent: #5BC0EB;
         }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--black);
+            background-color: var(--ink);
             color: white;
-            scroll-behavior: smooth;
+        }
+        /* Keep anchor targets clear of the fixed nav */
+        [id] { scroll-margin-top: 5rem; }
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.02em;
+        }
+        /* Lifted "glow" zone for Pricing + Forms: fades in from the page black,
+           faint red glow at the top, soft light wash through the middle */
+        .glow-zone {
+            background:
+                radial-gradient(ellipse 60% 25% at 50% 0%, rgba(210, 31, 45, 0.14), transparent 70%),
+                radial-gradient(ellipse 75% 50% at 50% 45%, rgba(255, 255, 255, 0.04), transparent 75%),
+                linear-gradient(180deg, #0A0A0B 0%, #17171A 10%, #17171A 90%, #0A0A0B 100%);
+        }
+        /* Powder-blue hover accents */
+        .hover-glow { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-glow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 0 1px rgba(91, 192, 235, 0.35), 0 14px 36px -10px rgba(91, 192, 235, 0.45);
+        }
+        .btn-glow { transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
+        .btn-glow:hover { box-shadow: 0 0 0 2px var(--accent), 0 0 22px rgba(91, 192, 235, 0.45); }
+        /* Accent bar under section titles */
+        section h2.text-4xl::after {
+            content: '';
+            display: block;
+            width: 4rem;
+            height: 4px;
+            margin: 0.75rem auto 0;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--red), var(--accent));
         }
         .text-red-blackhawks { color: var(--red); }
         .bg-red-blackhawks { background-color: var(--red); }
@@ -42,13 +102,13 @@
         
         /* Hero section styling with background image */
         .hero-section {
-            /* Using the original hero image for the background */
-            background-image: url('images/black_hawks_flyer.jpg');
+            /* 2027 tryout flyer as hero background (intentionally subdued) */
+            background-image: url('images/hero_2027.jpg');
             background-size: cover;
             background-position: center top;
             position: relative;
-            padding-top: 10rem;
-            padding-bottom: 8rem;
+            padding-top: 13rem;
+            padding-bottom: 9rem;
         }
         .hero-overlay {
             position: absolute;
@@ -56,10 +116,11 @@
             right: 0;
             bottom: 0;
             left: 0;
-            background: rgba(0, 0, 0, 0.7); /* Dark overlay for text contrast */
+            /* Red glow behind the headline, charcoal wash that fades into the page */
+            background:
+                radial-gradient(ellipse 60% 45% at 50% 45%, rgba(210, 31, 45, 0.18), transparent 70%),
+                linear-gradient(180deg, rgba(10, 10, 11, 0.82) 0%, rgba(10, 10, 11, 0.74) 45%, rgba(10, 10, 11, 0.94) 85%, #0A0A0B 100%);
         }
-        /* Overriding the default background for better contrast on images */
-        .bg-gray-900 { background-color: rgba(26, 26, 26, 0.9); }
 
 
         /* Styling for the Uniform Carousel (mobile first) */
@@ -82,7 +143,7 @@
         .carousel-container:hover,
         .carousel-container.show-scrollbar {
             scrollbar-width: thin !important; /* Firefox - show on hover/interaction */
-            scrollbar-color: rgba(185, 28, 28, 0.5) transparent !important; /* Firefox */
+            scrollbar-color: rgba(210, 31, 45, 0.5) transparent !important; /* Firefox */
         }
         .carousel-container:hover::-webkit-scrollbar,
         .carousel-container.show-scrollbar::-webkit-scrollbar {
@@ -96,12 +157,12 @@
         }
         .carousel-container:hover::-webkit-scrollbar-thumb,
         .carousel-container.show-scrollbar::-webkit-scrollbar-thumb {
-            background-color: rgba(185, 28, 28, 0.5);
+            background-color: rgba(210, 31, 45, 0.5);
             border-radius: 4px;
         }
         .carousel-container:hover::-webkit-scrollbar-thumb:hover,
         .carousel-container.show-scrollbar::-webkit-scrollbar-thumb:hover {
-            background-color: rgba(185, 28, 28, 0.8);
+            background-color: rgba(210, 31, 45, 0.8);
         }
         .carousel-item {
             flex: 0 0 100%; /* Each item takes full width on mobile */
@@ -126,7 +187,7 @@
         }
                /* --- CSS FOR FAN GEAR RIBBON --- */
                .fan-gear-ribbon {
-            background-color: #ef4444; /* Red-500 */
+            background-color: var(--red);
             color: white;
             padding: 4px 32px;
             font-size: 0.75rem;
@@ -165,39 +226,44 @@
 <body class="antialiased">
 
     <!-- Header & Hero Section -->
-    <header class="hero-section border-b-4 border-red-blackhawks">
+    <!-- Fixed Navigation -->
+    <nav class="fixed top-0 inset-x-0 z-50 bg-ink-950/75 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <img id="teamLogo" src="images/blackhawks_logo.jpg" alt="Blackhawks Team Logo" class="w-8 h-8 rounded-full object-cover">
+                <span class="font-display text-2xl font-bold tracking-wider">
+                    <span class="text-red-blackhawks mr-1">GA</span><span class="text-white">BLACKHAWKS</span>
+                </span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#schedule" class="text-white/90 hover:text-accent transition duration-300 font-semibold">Schedule</a>
+                <a href="#coaches" class="text-white/90 hover:text-accent transition duration-300 font-semibold">Coaches</a>
+                <a href="#tournaments" class="text-white/90 hover:text-accent transition duration-300 font-semibold">Tournaments</a>
+                <a href="#pricing" class="text-white/90 hover:text-accent transition duration-300 font-semibold">Pricing</a>
+                <a href="#forms" class="py-2 px-5 bg-red-blackhawks text-white font-bold uppercase tracking-wider rounded-full hover:bg-red-700 transition duration-300 btn-glow">Forms</a>
+            </div>
+            <button id="menuBtn" type="button" class="md:hidden p-2 -mr-2 text-white" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-ink-950/95">
+            <div class="px-4 py-3 flex flex-col space-y-1">
+                <a href="#schedule" class="py-2 text-white font-semibold hover:text-accent active:text-accent">Schedule</a>
+                <a href="#coaches" class="py-2 text-white font-semibold hover:text-accent active:text-accent">Coaches</a>
+                <a href="#tournaments" class="py-2 text-white font-semibold hover:text-accent active:text-accent">Tournaments</a>
+                <a href="#pricing" class="py-2 text-white font-semibold hover:text-accent active:text-accent">Pricing</a>
+                <a href="#forms" class="mt-2 py-3 text-center bg-red-blackhawks text-white font-bold uppercase tracking-wider rounded-full btn-glow">Forms</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
         <div class="hero-overlay"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Logo & Navigation -->
-            <div class="flex justify-between items-center mb-20">
-                <!-- Branded Logo: Image and Text -->
-                <div class="flex items-center space-x-2">
-                    <!-- Team Logo Image Placeholder - REPLACE src WITH YOUR IMAGE FILE -->
-                    <img id="teamLogo" 
-                         src="images/blackhawks_logo.jpg" 
-                         alt="Blackhawks Team Logo" 
-                         class="w-8 h-8 rounded-full object-cover">
-                    <!-- End Logo Placeholder -->
-                    <div class="text-2xl font-black tracking-wider">
-                        <span class="text-red-blackhawks mr-1">GA</span>
-                        <span class="text-white">BLACKHAWKS</span>
-                    </div>
-                </div>
-                <!-- End Logo -->
-                <nav class="hidden md:flex space-x-8">
-                    <a href="#schedule" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Schedule</a>
-                    <a href="#coaches" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Coaches</a>
-                    <a href="#tournaments" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Tournaments</a>
-                    <a href="#pricing" class="text-white hover:text-red-blackhawks transition duration-300 font-semibold">Pricing</a>
-                    <!-- Updated FORMS link: Removed button styling, made bold and red, added hover underline -->
-                    <a href="#forms" class="text-red-blackhawks font-black transition duration-300 hover:underline">FORMS</a>
-                </nav>
-            </div>
-            
             <!-- Hero Content -->
             <div class="text-center">
                 <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-4 leading-tight">
-                    <span class="block text-red-blackhawks text-opacity-90 drop-shadow-lg">JOIN THE NEW</span>
+                    <span class="block text-red-blackhawks drop-shadow-lg">JOIN THE NEW</span>
                     <span class="block text-white drop-shadow-lg">7V7 WAVE.</span>
                 </h1>
                 <p class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto drop-shadow-md">
@@ -205,16 +271,15 @@
                 </p>
 
                 <!-- 5v5 CTA -->
-                <div class="bg-red-blackhawks p-2 sm:p-3 rounded-lg shadow-xl inline-block mb-6 border border-gray-500 max-w-md">
-                    <h2 class="text-lg sm:text-xl font-black text-white mb-1">WELCOME 5V5!</h2>
+                <div class="bg-ink-900/70 backdrop-blur p-3 sm:p-4 rounded-lg shadow-xl inline-block mb-8 border border-white/10 border-l-4 border-l-red-blackhawks max-w-md text-left">
+                    <h2 class="text-lg sm:text-xl font-bold text-accent mb-1">WELCOME 5V5!</h2>
                     <p class="text-xs sm:text-sm text-gray-200 leading-snug">
                         Please use the below registration and waiver form for signup. Pricing and payment links will be provided by Coach Rick directly at a later date.
                     </p>
                 </div>
 
                 <div class="relative block mx-auto w-fit">
-                    <!-- CTA Button: Gray background, Black text -->
-                    <a href="#forms" class="relative z-10 py-4 px-10 bg-gray-300 text-gray-900 text-xl font-extrabold uppercase rounded-full shadow-2xl transition duration-300 hover:bg-gray-400 hover:scale-105">
+                    <a href="#forms" class="relative z-10 inline-block py-4 px-10 bg-red-blackhawks text-white text-xl font-extrabold uppercase tracking-wider rounded-full shadow-2xl shadow-red-900/40 transition duration-300 hover:bg-red-700 hover:scale-105 btn-glow">
                         Secure Your Spot
                     </a>
                     <div class="cta-pulse-ring absolute inset-0 rounded-full z-0"></div>
@@ -224,7 +289,7 @@
     </header>
 
     <!-- About Us & Mission -->
-    <section id="about" class="py-20 bg-gray-800">
+    <section id="about" class="py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-4xl font-bold text-center mb-4 text-red-blackhawks">THE BLACKHAWKS DIFFERENCE</h2>
             <p class="text-center text-lg text-gray-300 mb-12 max-w-3xl mx-auto">
@@ -233,19 +298,19 @@
 
             <div class="grid md:grid-cols-3 gap-8 text-center">
                 <!-- Updated border accent to red for consistency -->
-                <div class="p-6 bg-gray-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks">
+                <div class="p-6 bg-ink-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks hover-glow">
                     <svg class="w-10 h-10 mx-auto mb-3 text-red-blackhawks" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     <h3 class="text-xl font-semibold mb-2 text-white">Elite Coaching</h3>
                     <p class="text-gray-400">Learn from coaches with collegiate and professional experience, committed to personalized development.</p>
                 </div>
                 <!-- Updated border accent to red for consistency -->
-                <div class="p-6 bg-gray-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks">
+                <div class="p-6 bg-ink-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks hover-glow">
                     <svg class="w-10 h-10 mx-auto mb-3 text-red-blackhawks" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.857 2.124l-4.722 8.169A2 2 0 0115.204 20H13a1 1 0 01-1-1v-4a1 1 0 00-1-1H9.84l-1.921 2.883a1 1 0 00.743 1.613H11"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     <h3 class="text-xl font-semibold mb-2 text-white">Top Competition</h3>
                     <p class="text-gray-400">Participate in tournaments and leagues that draw college recruiters and top regional talent.</p>
                 </div>
                 <!-- Updated border accent to red for consistency -->
-                <div class="p-6 bg-gray-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks">
+                <div class="p-6 bg-ink-900 rounded-lg shadow-xl border-t-4 border-red-blackhawks hover-glow">
                     <svg class="w-10 h-10 mx-auto mb-3 text-red-blackhawks" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.477 3-10S13.657 3 12 3s-3 4.477-3 10S10.343 21 12 21z"></path></svg>
                     <h3 class="text-xl font-semibold mb-2 text-white">Full Kit Uniforms</h3>
                     <p class="text-gray-400">Receive a premium uniform bundle to train and compete in style, showcasing the Blackhawks colors.</p>
@@ -264,14 +329,14 @@
             <div id="coaches-carousel" class="flex carousel-container space-x-4 md:space-x-8 pb-4">
                 
                 <!-- Coach 1: Head Coach (Reused Content and Image) -->
-                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Coach Simmons.jpeg" 
                          alt="Coach Rick - Head Coach" 
                          class="w-full h-56 object-cover"
                          onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/ffffff?text=COACH+MARCUS+IMG+MISSING';">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Rick</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">A Dedicated Georgia High School Mentor-
 
                             Coach Rick has built a strong reputation over an approximately 18-year career coaching high school athletes in the competitive Georgia landscape. He has served on the coaching staffs of several prominent schools, helping to develop young talent and build successful programs.
@@ -289,27 +354,27 @@
                 </div>
 
                 <!-- Coach 2: Coach/Black Hawk Staff (Reused Content and Image) -->
-                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Reggie 3.jpeg" 
                          alt="Coach Reggie" 
                          class="w-full h-56 object-cover object-top"
                          onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/ffffff?text=COACH+T+IMG+MISSING';">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Reggie</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">With 20 years of experience coaching high school football at Bradwell Institute, Avondale High, Norcross High, and Walnut Grove High, Reggie Cockerm has built a career around leadership and teamwork, on and off the field. A two-time state champion at Norcross, he now serves as an Assistant Principal, dedicated to inspiring excellence in all student-athletes. </p>
                     </div>
                 </div>
 
                 <!-- Coach 3: Coach/Black Hawk Staff (Reused Content and Image) -->
-                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Camen 2.jpeg" 
                          alt="Coach Camen - Coach" 
                          class="w-full h-56 object-cover"
                          onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/ffffff?text=COACH+D+IMG+MISSING';">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Camen</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">Coach Camen, a Valdosta State graduate and 2012 national champion, played collegiate DB before shifting his focus to helping others develop the mindset and skill set to win in life and on the field. Known for his high energy and passion, he’s dedicated to pushing athletes to reach their full potential.”
 
                         </p>
@@ -317,13 +382,13 @@
                 </div>
                 
                 <!-- Coach 4: WR Coach (NEW) -->
-                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Hawkins.jpeg" 
                          alt="Hawkins - Coach" 
                          class="w-full h-56 object-contain">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Hawkins</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">Coach Hawkins brings over 20 years of experience coaching youth football at Parkview, Brookwood, South Gwinett, and Shiloh, guiding multiple teams from 6 & 7U through 8th grade. Many of his former players have advanced to play in the ACC, SEC, MEAC, and other collegiate conferences, and he remains connected with them today. Now coaching at the high school level at Shiloh, he focuses on teaching the fundamentals of the game while using football to instill brotherhood, scholarship, service, and perseverance in his players.
 
                         </p>
@@ -331,13 +396,13 @@
                 </div>
 
                 <!-- Coach 5: LB Coach (NEW) -->
-                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Q.jpeg" 
                          alt="Coach Q" 
                          class="w-full h-56 object-cover">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Q</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">Aquarius Smith 
 
                             Master trainer with 15+ years of experience as a personal trainer, strength and conditioning coach, and speed and agility specialist.
@@ -349,13 +414,13 @@
                 </div>
 
                 <!-- Coach 6: OL Coach (NEW) -->
-                <!-- <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <!-- <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Ruben.jpeg" 
                          alt="Coach Ruben" 
                          class="w-full h-56 object-cover object-top">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Ruben</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">Coach Ruben Newson Youth Football Coach & Mentor
 
 
@@ -367,58 +432,58 @@
                 </div> -->
                 
                 <!-- Coach 7: JV Head Coach (NEW) -->
-                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/D Rob.jpeg" 
                          alt="Coach D.Rob" 
                          class="w-full h-56 object-cover object-top">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach D.Rob</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">Coach D.Rob has over 10 years of football coaching and training experience. His focus as a coach is to develop players who will succeed in life through all adversities and compete at an elite level as they advance their athletic careers. Over his coaching career, Coach D.Rob has coached and trained numerous athletes who’ve went on to play high school, college, and even pro sports. Coach D.Rob has a championship pedigree and is a leader amongst men.</p>
                     </div>
                 </div>
 
                 <!-- Coach 8: JV Head Coach (NEW) -->
-                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Book.jpeg" 
                          alt="Coach Booker" 
                          class="w-full h-56 object-cover object-top">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Booker</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">Coach Booker is a certified personal trainer, bootcamp instructor, and online trainer. Certified state of Georgia Youth Athletic Coach. GA Blackhawks 7v7 Strength / Conditioning Coach.  Michigan State University Alumni Battle Sports Academy 7v7 Director.</p>
                     </div>
                 </div>
                 <!-- Coach 9: Coach -->
-                <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Ellison.jpeg" 
                          alt="Coach Ellison" 
                          class="w-full h-56 object-cover object-center">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Ellison</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">A seasoned Family Care Counselor and youth coach with a lifelong commitment to empowering young people. At Westside Christian Academy, he led football and basketball programs with heart and purpose-mentoring student athletes to grow in discipline, character and confidence. With over 20 years of experience in counseling, education, and behavioral support. Coach Ellison specializes in helping young men overcome challenges and unlock their full potential, both on and off the field. </p>
                     </div>
                 </div>
                 <!-- Coach 10: Coach  -->
-                <!-- <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <!-- <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Holloway.jpeg" 
                          alt="Coach Holloway" 
                          class="w-full h-56 object-cover object-top">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Holloway</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">Coach Holloway has been a 20-plus year coach in the youth football arena. He has coached multiple championship teams. He's one of the winningest coaches in the GFL over the last 10 years. Also, he has coached many blue chip players that have played in the collegiate level as well as the NFL. He loves bringing the high intensity back to the youth and understanding that they have to work hard to get to the next level.</p>
                     </div>
                 </div> -->
                 <!-- Coach 8: Coach -->
-                <!-- <div class="carousel-item p-4 bg-gray-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
+                <!-- <div class="carousel-item p-4 bg-ink-900 rounded-xl shadow-2xl overflow-hidden border-t-4 border-red-blackhawks">
                     <img src="images/Diesel.jpeg" 
                          alt="Coach Diesel" 
                          class="w-full h-56 object-cover object-top">
                     <div class="p-6">
                         <h3 class="text-3xl font-bold text-white mb-1">Coach Diesel</h3>
-                        <p class="text-red-blackhawks font-semibold mb-3">Coach</p>
+                        <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">Coach</p>
                         <p class="text-gray-400 text-sm">Coach Diesel has a sincere passion for coaching and training athletes. During his 15 year tenure coaching youth athletes, Diesel’s  program has produced multiple D1/D2 athletes, three 4 stars athletes, and won 2 league championships of his own. 
 
                         </p>
@@ -431,7 +496,7 @@
     </section>
     
 <!-- 7V7 2027 TOURNAMENT SCHEDULE -->
-<section id="tournaments" class="py-20 bg-gray-900">
+<section id="tournaments" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-4xl font-bold text-center mb-10 text-red-blackhawks">7V7 2027 TOURNAMENT SCHEDULE</h2>
 
@@ -444,6 +509,8 @@
 </section>
 
 
+    <!-- GLOW ZONE: Pricing + Forms + Schedule on a lifted background -->
+    <div class="glow-zone">
     <!-- Pricing and Payment Section -->
     <section id="pricing" class="py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -455,45 +522,45 @@
 
             <!-- 2027: all payment links disabled until Stripe links for the new season are ready.
                  To enable a button: set href to the Stripe link, add target="_blank" rel="noopener noreferrer",
-                 swap bg-gray-300 text-gray-900 -> bg-red-blackhawks text-white hover:bg-red-700,
+                 swap bg-ink-600 text-slate-300 -> bg-red-blackhawks text-white hover:bg-red-700,
                  and remove btn-disabled / aria-disabled / tabindex. -->
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- NATIONAL TEAM Pricing -->
-                <div class="p-6 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
+                <div class="p-6 bg-ink-800 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80 hover-glow">
                     <h3 class="text-2xl font-bold mb-2 text-white">NATIONAL TEAM</h3>
                     <p class="text-4xl font-extrabold text-gray-300 mb-4">$675</p>
                     <p class="text-gray-400 mb-6 text-sm">
                         Includes 5 tournaments (2 travel outside of GA) + invites, full player bundle, and extended coaching sessions.
                     </p>
                     <div class="w-full space-y-3">
-                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
+                        <a href="#" class="block w-full py-3 px-6 bg-ink-600 text-slate-300 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
                             Payment 1 National Fee
                         </a>
-                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
+                        <a href="#" class="block w-full py-3 px-6 bg-ink-600 text-slate-300 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
                             Payment 2 National Fee
                         </a>
                     </div>
                 </div>
 
                 <!-- LOCAL TEAM Pricing -->
-                <div class="p-6 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
+                <div class="p-6 bg-ink-800 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80 hover-glow">
                     <h3 class="text-2xl font-bold mb-2 text-white">LOCAL TEAM</h3>
                     <p class="text-4xl font-extrabold text-gray-300 mb-4">$575</p>
                     <p class="text-gray-400 mb-6 text-sm">
                         Includes 5 local/regional tournaments + invites, full player bundle, and standard practice schedule.
                     </p>
                     <div class="w-full space-y-3">
-                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
+                        <a href="#" class="block w-full py-3 px-6 bg-ink-600 text-slate-300 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
                             Payment 1 Local Fee
                         </a>
-                        <a href="#" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
+                        <a href="#" class="block w-full py-3 px-6 bg-ink-600 text-slate-300 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled" aria-disabled="true" tabindex="-1">
                             Payment 2 Local Fee
                         </a>
                     </div>
                 </div>
 
                 <!-- 12U Team Pricing (Local + National tiers) -->
-                <div class="p-6 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
+                <div class="p-6 bg-ink-800 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80 hover-glow">
                     <h3 class="text-2xl font-bold mb-2 text-white">12U TEAM</h3>
                     <p class="text-gray-400 mb-6 text-sm">
                         Local and national options. Includes tournament entry + invites, full player bundle, and standard practice schedule.
@@ -502,22 +569,22 @@
                         <div>
                             <p class="text-lg font-semibold text-white">Local <span class="text-2xl font-extrabold text-gray-300 ml-1">$550</span></p>
                             <div class="grid grid-cols-2 gap-2 mt-2">
-                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
-                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-ink-600 text-slate-300 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-ink-600 text-slate-300 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
                             </div>
                         </div>
                         <div>
                             <p class="text-lg font-semibold text-white">National <span class="text-2xl font-extrabold text-gray-300 ml-1">$600</span></p>
                             <div class="grid grid-cols-2 gap-2 mt-2">
-                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
-                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-ink-600 text-slate-300 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-ink-600 text-slate-300 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- 10U Team Pricing (Local + National tiers) -->
-                <div class="p-6 bg-gray-900 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80">
+                <div class="p-6 bg-ink-800 rounded-xl shadow-2xl border-t-8 border-red-blackhawks flex flex-col justify-between min-h-80 hover-glow">
                     <h3 class="text-2xl font-bold mb-2 text-white">10U TEAM</h3>
                     <p class="text-gray-400 mb-6 text-sm">
                         Local and national options. Includes tournament entry + invites, full player bundle, and standard practice schedule.
@@ -526,15 +593,15 @@
                         <div>
                             <p class="text-lg font-semibold text-white">Local <span class="text-2xl font-extrabold text-gray-300 ml-1">$550</span></p>
                             <div class="grid grid-cols-2 gap-2 mt-2">
-                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
-                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-ink-600 text-slate-300 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-ink-600 text-slate-300 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
                             </div>
                         </div>
                         <div>
                             <p class="text-lg font-semibold text-white">National <span class="text-2xl font-extrabold text-gray-300 ml-1">$600</span></p>
                             <div class="grid grid-cols-2 gap-2 mt-2">
-                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
-                                <a href="#" class="block w-full py-2 px-3 bg-gray-300 text-gray-900 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-ink-600 text-slate-300 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 1</a>
+                                <a href="#" class="block w-full py-2 px-3 bg-ink-600 text-slate-300 text-sm font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-wider btn-disabled" aria-disabled="true" tabindex="-1">Payment 2</a>
                             </div>
                         </div>
                     </div>
@@ -547,7 +614,7 @@
                 <!-- Player Bundle (Was Player Kit) -->
                 <div>
                     <h3 class="text-3xl font-bold text-red-blackhawks mb-6">PLAYER BUNDLE</h3>
-                    <div class="max-w-xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-4 border border-gray-700 h-full">
+                    <div class="max-w-xl mx-auto bg-ink-800 rounded-xl shadow-2xl p-4 border border-ink-700 h-full hover-glow">
                         <!-- 2027 player bundle -->
                         <img src="images/2027_gear.jpg" 
                              alt="Georgia Blackhawks Game Uniform" 
@@ -564,14 +631,14 @@
                 <!-- NEW: Fan Gear Section -->
                 <div class="mt-16"> <!-- Added margin-top for spacing -->
                     <!-- Title Removed -->
-                    <div class="max-w-xl mx-auto bg-gray-900 rounded-xl shadow-2xl p-4 border border-gray-700 h-full relative">
+                    <div class="max-w-xl mx-auto bg-ink-800 rounded-xl shadow-2xl p-4 border border-ink-700 h-full relative hover-glow">
                         <!-- Fan Gear Ribbon -->
                         <div class="fan-gear-ribbon">
                             Fan Gear
                         </div>
                         
                         <!-- Image of Fan Gear -->
-                        <img src="images/fan_gear_2027.jpg" 
+                        <img src="images/updated_fan_gear_2027.jpg" 
                              alt="Georgia Blackhawks Fan Gear" 
                              class="w-full h-auto object-cover rounded-lg shadow-xl" 
                              onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a1a1a/ffffff?text=Image+Not+Found'">
@@ -590,7 +657,7 @@
     </section>
 
     <!-- Important Forms Section -->
-    <section id="forms" class="py-20 bg-gray-800">
+    <section id="forms" class="py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <!-- Updated header text to red -->
             <h2 class="text-4xl font-bold mb-10 text-red-blackhawks">MANDATORY FORMS</h2>
@@ -600,23 +667,23 @@
 
             <div class="grid md:grid-cols-2 gap-8">
                 <!-- Waiver CTA -->
-                <div class="p-8 bg-gray-900 rounded-xl shadow-2xl border-b-4 border-red-blackhawks flex flex-col justify-between">
+                <div class="p-8 bg-ink-800 rounded-xl shadow-2xl border-b-4 border-red-blackhawks flex flex-col justify-between hover-glow">
                     <h3 class="text-2xl font-bold mb-4 text-white">STEP 1: Liability Waiver (All Players)</h3>
                     <p class="text-gray-400 mb-6">Read and sign the mandatory sports liability waiver. This must be completed before any tryout or practice participation.</p>
                     <!-- NOTE: Replace '#' with the URL of your Google Form Waiver -->
-                    <a href="https://forms.gle/1SJFrREygvg9FiG47" target="_blank" id="waiverBtn" class="block w-full py-3 px-6 bg-red-blackhawks text-white font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300 uppercase tracking-widest">
+                    <a href="https://forms.gle/1SJFrREygvg9FiG47" target="_blank" id="waiverBtn" class="block w-full py-3 px-6 bg-red-blackhawks text-white font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300 uppercase tracking-widest btn-glow">
                         Sign E-Waiver
                     </a>
                 </div>
 
                 <!-- Registration CTA - Updated to use Gray background -->
-                <div class="p-8 bg-gray-900 rounded-xl shadow-2xl border-b-4 border-red-blackhawks flex flex-col justify-between">
+                <div class="p-8 bg-ink-800 rounded-xl shadow-2xl border-b-4 border-red-blackhawks flex flex-col justify-between hover-glow">
                     <h3 class="text-2xl font-bold mb-4 text-white">STEP 2: Player Registration (Selected Players Only)</h3>
                     <p class="text-gray-400 mb-6" id="registrationInstruction">
                         Registration is currently closed until team selection is complete.
                     </p>
                     <!-- NOTE: Replace '#' with the URL of your Google Form Registration -->
-                    <a href="https://forms.gle/rsqaQwdM4MBBCG9W6" target="_blank" id="registrationBtn" class="block w-full py-3 px-6 bg-gray-300 text-gray-900 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled">
+                    <a href="https://forms.gle/rsqaQwdM4MBBCG9W6" target="_blank" id="registrationBtn" class="block w-full py-3 px-6 bg-ink-600 text-slate-300 font-bold rounded-lg shadow-lg transition duration-300 uppercase tracking-widest btn-disabled btn-glow">
                         Go To Registration
                     </a>
                 </div>
@@ -630,20 +697,24 @@
                         <strong>Date:</strong> Sunday, December 6th, 2026 | <strong>Location:</strong> Loganville High School, 100 Trident Trail, Loganville, GA
                     </p>
                     <!-- Schedule box updated to gray accent text -->
-                    <div class="max-w-md mx-auto p-4 bg-gray-900 rounded-lg text-left">
+                    <div class="max-w-md mx-auto p-4 bg-ink-800 rounded-lg text-left">
                         <p class="text-lg text-gray-300 font-semibold">Tryout Times:</p>
                         <ul class="text-gray-300 list-disc list-inside mt-2 space-y-1">
                             <li><strong>10U:</strong> 10:00 AM</li>
                             <li><strong>12U &amp; 14U:</strong> 11:15 AM</li>
-                            <li><strong>15U &amp; 18U:</strong> 3:30 PM</li>
+                            <li><strong>15U &amp; 18U:</strong> 2:15 PM</li>
                         </ul>
+                        <div class="mt-4 pt-4 border-t border-ink-700 space-y-1">
+                            <p class="text-gray-300"><strong>Adult Admission:</strong> $15</p>
+                            <p class="text-gray-400 text-sm">Participants under 18 must have at least 1 adult in attendance.</p>
+                        </div>
                     </div>
                     <!-- <p class="text-lg text-gray-400 max-w-xl mx-auto mt-6">
                         Contact Coach Rick at **678-571-8201** for more information.
                     </p> -->
                     <p class="text-lg text-gray-400 max-w-xl mx-auto mt-6">
                         Contact Coach Rick or the team directly at (678) 571-8201 or email us at 
-                        <a href="mailto:gablackhawks404@gmail.com" class="text-indigo-400 hover:text-indigo-300 transition duration-150">gablackhawks404@gmail.com</a>
+                        <a href="mailto:gablackhawks404@gmail.com" class="text-accent hover:text-white transition duration-150">gablackhawks404@gmail.com</a>
                     </p>
                 </div>
                 
@@ -654,7 +725,7 @@
                         <strong>Regular Season:</strong> Dates TBA | <strong>Location:</strong> 4863 Guthrie Cemetery Rd, Loganville, GA
                     </p>
                     <!-- Schedule box updated to gray accent text -->
-                    <div class="max-w-md mx-auto p-4 bg-gray-900 rounded-lg text-left">
+                    <div class="max-w-md mx-auto p-4 bg-ink-800 rounded-lg text-left">
                         <p class="text-lg text-gray-300 font-semibold">All practices are held on Sunday, see times below:</p>
                         <ul class="text-gray-300 list-disc list-inside mt-2 space-y-1">
                             <li><strong>12U:</strong> 12:00 PM</li>
@@ -670,9 +741,11 @@
             </div>
         </div>
     </section>
+    </div>
+    <!-- END GLOW ZONE -->
 
     <!-- Footer -->
-    <footer class="bg-gray-900 py-6 border-t border-gray-700">
+    <footer class="py-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
             <p>&copy; <span id="copyrightYear">2026</span> Georgia Blackhawks. Hosted by EFT LLC.</p>
             <p class="mt-1">All rights reserved. Dedicated to athletic and character development.</p>
@@ -798,17 +871,16 @@
         function initializeRegistrationButton() {
             if (IS_REGISTRATION_OPEN) {
                 registrationBtn.classList.remove('btn-disabled');
-                // Updated hover color to gray-400
-                registrationBtn.classList.add('btn-enabled', 'shadow-lg', 'hover:bg-gray-400');
+                                registrationBtn.classList.add('btn-enabled', 'shadow-lg');
                 registrationInstruction.textContent = 'Registration is now open! Please review the fees above before proceeding.';
                 // Set button to dark background for enabled state
-                registrationBtn.classList.remove('bg-gray-300', 'text-gray-900');
+                registrationBtn.classList.remove('bg-ink-600', 'text-slate-300');
                 registrationBtn.classList.add('bg-red-blackhawks', 'text-white', 'hover:bg-red-700');
             } else {
                 registrationBtn.classList.add('btn-disabled');
-                registrationBtn.classList.remove('btn-enabled', 'shadow-lg', 'hover:bg-gray-400', 'bg-red-blackhawks', 'text-white', 'hover:bg-red-700');
+                registrationBtn.classList.remove('btn-enabled', 'shadow-lg', 'bg-red-blackhawks', 'text-white', 'hover:bg-red-700');
                 // Set button to light background for disabled state
-                registrationBtn.classList.add('bg-gray-300', 'text-gray-900');
+                registrationBtn.classList.add('bg-ink-600', 'text-slate-300');
                 registrationInstruction.textContent = 'Registration is currently closed until team selection is complete.';
             }
         }
@@ -933,7 +1005,7 @@
                 
                 // Create tournament card HTML
                 const cardHTML = `
-                    <div class="carousel-item relative p-4 bg-gray-800 rounded-xl shadow-2xl transform transition duration-300 border border-gray-700 overflow-visible" data-tournament-index="${index}">
+                    <div class="carousel-item relative p-4 bg-ink-900 rounded-xl shadow-2xl transform transition duration-300 border border-ink-700 overflow-visible" data-tournament-index="${index}">
                         ${isNational ? `
                         <div class="national-ribbon">
                             National
@@ -947,7 +1019,7 @@
                             <span class="text-4xl font-black ${bannerClass} transform -rotate-12 border-4 ${status === 'completed' ? 'border-gray-400' : 'border-red-blackhawks'} p-3 rounded-lg shadow-xl">${bannerText}</span>
                         </div>
                         ` : ''}
-                        <div class="w-full h-48 bg-gray-700 rounded-lg mb-4 flex items-center justify-center relative z-15">
+                        <div class="w-full h-48 bg-ink-800 rounded-lg mb-4 flex items-center justify-center relative z-15">
                             <img src="${tournament.logo || 'https://placehold.co/600x400/1a1a1a/B91C1C?text=' + encodeURIComponent(tournament.name)}" 
                                  alt="${tournament.name} Tournament Logo" 
                                  class="tournament-image max-w-full max-h-full object-contain rounded-lg">
@@ -1172,8 +1244,26 @@
             animationFrameId = requestAnimationFrame(animate);
         }
 
+        /**
+         * Mobile nav toggle; closes when a link is chosen.
+         */
+        function initializeMobileMenu() {
+            const menuBtn = document.getElementById('menuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (!menuBtn || !mobileMenu) return;
+
+            const setOpen = (open) => {
+                mobileMenu.classList.toggle('hidden', !open);
+                menuBtn.setAttribute('aria-expanded', String(open));
+                menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            };
+            menuBtn.addEventListener('click', () => setOpen(mobileMenu.classList.contains('hidden')));
+            mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+        }
+
         // Initialization on page load
         document.addEventListener('DOMContentLoaded', () => {
+            initializeMobileMenu();
             document.getElementById('copyrightYear').textContent = new Date().getFullYear();
             initializeRegistrationButton();
             initializeSchedule();
